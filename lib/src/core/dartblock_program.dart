@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:collection/collection.dart';
@@ -149,9 +150,17 @@ class DartBlockProgram {
   }) {
     switch (language) {
       case DartBlockTypedLanguage.java:
-        return "class Launcher {\n"
-            "\t${mainFunction.toScript(language: language)}${customFunctions.isNotEmpty ? '\n\n\t' : ''}${customFunctions.map((e) => e.toScript(language: language)).join("\n\n\t")}"
-            "\n}";
+        return runZoned(
+          () =>
+              "class Launcher {\n"
+              "\t${mainFunction.toScript(language: language)}${customFunctions.isNotEmpty ? '\n\n\t' : ''}${customFunctions.map((e) => e.toScript(language: language)).join("\n\n\t")}"
+              "\n}",
+          zoneValues: {
+            FunctionCallStatement.customFunctionNamesZoneKey: {
+              for (final function in customFunctions) function.name,
+            },
+          },
+        );
     }
   }
 
@@ -264,11 +273,13 @@ Types: ${variableDefinitions.map((e) => e.dataType.toString()).toSet().join(', '
   /// Otherwise, all statements will be shuffled, e.g., a for-loop's body will
   /// also be shuffled.
   DartBlockProgram shuffle({bool deep = false}) {
+    // Shuffle a copy, such that no statements are shared with this program.
+    final program = copy();
     return DartBlockProgram(
-      mainLanguage,
-      mainFunction.shuffle(deep: deep),
-      customFunctions.map((e) => e.shuffle(deep: deep)).toList(),
-      version,
+      program.mainLanguage,
+      program.mainFunction.shuffle(deep: deep),
+      program.customFunctions.map((e) => e.shuffle(deep: deep)).toList(),
+      program.version,
     );
   }
 

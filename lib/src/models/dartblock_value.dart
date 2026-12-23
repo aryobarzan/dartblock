@@ -283,11 +283,7 @@ class DartBlockFunctionCallValue extends DartBlockDynamicValue {
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {
-    String script = functionCall.toScript(language: language);
-    if (script.endsWith(";") && script.length > 1) {
-      script = script.substring(0, script.length - 1);
-    }
-    return script;
+    return functionCall.toValueScript(language: language);
   }
 }
 
@@ -320,7 +316,14 @@ class DartBlockStringValue extends DartBlockValue<String> {
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {
-    return "\"${value.replaceAll('"', '\\"')}\"";
+    final escaped = value
+        // Has to be first, as the other replacements add backslashes.
+        .replaceAll(r'\', r'\\')
+        .replaceAll('"', r'\"')
+        .replaceAll('\n', r'\n')
+        .replaceAll('\r', r'\r')
+        .replaceAll('\t', r'\t');
+    return '"$escaped"';
   }
 }
 
@@ -367,8 +370,49 @@ class DartBlockConcatenationValue extends DartBlockValue<String> {
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {
-    return values.map((e) => e.toScript(language: language)).join("+");
+    if (values.isEmpty) {
+      return '""';
+    }
+    final script = values
+        .map((e) => _toOperandScript(e, language: language))
+        .join("+");
+    // Java adds up numbers unless one of the first two operands is a String:
+    // 1+2+"a" is "3a", but ""+1+2+"a" is "12a".
+    final isText = values.length == 1
+        // A single variable or function call most likely returns a String already.
+        ? values.first is! DartBlockExpressionValue
+        : values.take(2).any(_isKnownText);
+    return isText ? script : '""+$script';
   }
+
+  /// Export the concatenation such that a method can be called on it, e.g.,
+  /// `("a"+b).length()`.
+  String toReceiverScript({
+    DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
+  }) {
+    final script = toScript(language: language);
+    return values.length > 1 || values.firstOrNull is DartBlockExpressionValue
+        ? "($script)"
+        : script;
+  }
+
+  static String _toOperandScript(
+    DartBlockValue value, {
+    required DartBlockTypedLanguage language,
+  }) {
+    final script = value.toScript(language: language);
+    return value is DartBlockExpressionValue &&
+            value.compositionNode.isParenthesized
+        ? "($script)"
+        : script;
+  }
+
+  static bool _isKnownText(DartBlockValue value) => switch (value) {
+    DartBlockStringValue() || DartBlockConcatenationValue() => true,
+    DartBlockFunctionCallValue(:final functionCall) =>
+      functionCall.nativeFunction?.returnType == DartBlockDataType.stringType,
+    _ => false,
+  };
 }
 
 @JsonEnum()
@@ -427,7 +471,7 @@ sealed class DartBlockExpressionValue<T, U extends DartBlockValueTreeNode>
   }) {
     final text = compositionNode.toScript(language: language);
     // Remove outer parentheses for clarity and because they're unnnecessary.
-    if (text.startsWith("(") && text.endsWith(")") && text.length > 2) {
+    if (compositionNode.isParenthesized && text.length > 2) {
       return text.substring(1, text.length - 1);
     } else {
       return text;
@@ -571,6 +615,16 @@ sealed class DartBlockValueTreeNode<T> {
   }
 
   Map<String, dynamic> toJson();
+
+  /// Whether [toScript] encloses the entire node in parentheses.
+  @JsonKey(includeToJson: false, includeFromJson: false)
+  bool get isParenthesized => switch (this) {
+    DartBlockValueTreeAlgebraicOperatorNode() ||
+    DartBlockValueTreeBooleanOperatorNode() ||
+    DartBlockValueTreeBooleanEqualityOperatorNode() ||
+    DartBlockValueTreeBooleanNumberComparisonOperatorNode() => true,
+    _ => false,
+  };
 
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
@@ -1043,7 +1097,7 @@ class DartBlockValueTreeAlgebraicDynamicNode
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {
-    return toString();
+    return value.toScript(language: language);
   }
 }
 
@@ -1428,7 +1482,13 @@ class DartBlockValueTreeAlgebraicOperatorNode
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {
-    return "(${leftChild != null ? leftChild!.toScript(language: language) : ""}${operator != null ? operator!.toScript(language: language) : ""}${rightChild != null ? rightChild!.toScript(language: language) : ""})";
+    final left = leftChild?.toScript(language: language) ?? "";
+    var right = rightChild?.toScript(language: language) ?? "";
+    if (right.startsWith("-")) {
+      // Otherwise, 5-(-3) becomes 5--3, which is not valid.
+      right = "($right)";
+    }
+    return "($left${operator?.toScript(language: language) ?? ""}$right)";
   }
 }
 
@@ -1901,7 +1961,7 @@ class DartBlockValueTreeBooleanGenericNumberNode
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {
-    return value.toScript();
+    return value.toScript(language: language);
   }
 }
 
@@ -1944,7 +2004,7 @@ class DartBlockValueTreeBooleanGenericConcatenationNode
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {
-    return value.toScript();
+    return value.toScript(language: language);
   }
 }
 
@@ -2233,7 +2293,7 @@ class DartBlockValueTreeBooleanDynamicNode
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {
-    return value.toString();
+    return value.toScript(language: language);
   }
 }
 
@@ -2925,6 +2985,28 @@ class DartBlockValueTreeBooleanEqualityOperatorNode
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {
+    final left = leftChild;
+    final right = rightChild;
+    if (operator != null && left != null && right != null) {
+      // In Java, == checks if two Strings are the same object.
+      final (text, other) = switch ((left, right)) {
+        (DartBlockValueTreeBooleanGenericConcatenationNode text, _) => (
+          text,
+          right,
+        ),
+        (_, DartBlockValueTreeBooleanGenericConcatenationNode text) => (
+          text,
+          left,
+        ),
+        _ => (null, null),
+      };
+      if (text != null && other != null) {
+        final negation = operator == DartBlockEqualityOperator.notEqual
+            ? "!"
+            : "";
+        return "($negation${text.value.toReceiverScript(language: language)}.equals(${other.toScript(language: language)}))";
+      }
+    }
     return "(${leftChild?.toScript(language: language)} ${operator != null ? operator!.toScript(language: language) : "??"} ${rightChild?.toScript(language: language)})";
   }
 }

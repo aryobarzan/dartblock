@@ -121,8 +121,59 @@ class DartBlockNativeFunction extends DartBlockFunction {
         );
   }
 
-  // TODO: Implement language-specific script generation for built-in functions.
-  // For example, "sqrt(...)" should be represented as "Math.sqrt(...)" in Java.
+  /// Export a call of this function to its equivalent in [language].
+  ///
+  /// If [isStatement] is true, the call is used on its own rather than as a value.
+  ///
+  /// Returns null if the number of [arguments] is wrong.
+  String? toCallScript(
+    List<DartBlockValue> arguments, {
+    required bool isStatement,
+    DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
+  }) {
+    if (arguments.length != parameters.length) {
+      return null;
+    }
+    final args = arguments.map((e) => e.toScript(language: language)).toList();
+    // The text on which the String functions are called.
+    String text() => switch (arguments.first) {
+      DartBlockConcatenationValue text => text.toReceiverScript(
+        language: language,
+      ),
+      _ => args.first,
+    };
+    // A cast is needed to get the same type as in DartBlock, but it is not
+    // allowed for a statement.
+    String cast(String type) => isStatement ? "" : "($type) ";
+    switch (language) {
+      case DartBlockTypedLanguage.java:
+        return switch (type) {
+          DartBlockNativeFunctionType.randomInt =>
+            "java.util.concurrent.ThreadLocalRandom.current().nextInt(${args[0]}, ${args[1]})",
+          DartBlockNativeFunctionType.sqrt => "Math.sqrt(${args[0]})",
+          DartBlockNativeFunctionType.abs =>
+            "${cast("double")}Math.abs(${args[0]})",
+          DartBlockNativeFunctionType.pow => "Math.pow(${args[0]}, ${args[1]})",
+          DartBlockNativeFunctionType.round =>
+            "${cast("int")}Math.round(${args[0]})",
+          DartBlockNativeFunctionType.min =>
+            "${cast("double")}Math.min(${args[0]}, ${args[1]})",
+          DartBlockNativeFunctionType.max =>
+            "${cast("double")}Math.max(${args[0]}, ${args[1]})",
+          DartBlockNativeFunctionType.lowercase => "${text()}.toLowerCase()",
+          DartBlockNativeFunctionType.uppercase => "${text()}.toUpperCase()",
+          DartBlockNativeFunctionType.startsWith =>
+            "${text()}.startsWith(${args[1]})",
+          DartBlockNativeFunctionType.endsWith =>
+            "${text()}.endsWith(${args[1]})",
+          DartBlockNativeFunctionType.contains =>
+            "${text()}.contains(${args[1]})",
+          DartBlockNativeFunctionType.substring =>
+            "${text()}.substring(${args[1]}, ${args[2]})",
+        };
+    }
+  }
+
   @override
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
@@ -234,9 +285,8 @@ class DartBlockCustomFunction extends DartBlockFunction
       name,
       returnType,
       parameters,
-      deep
-            ? (statements.map((e) => e.shuffle()).toList()..shuffle())
-            : statements
+      // Do not shuffle the original list.
+      (deep ? statements.map((e) => e.shuffle()).toList() : [...statements])
         ..shuffle(),
     );
   }

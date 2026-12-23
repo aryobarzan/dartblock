@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:dartblock_code/src/widgets/views/toolbox/models/toolbox_configuration.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:dartblock_code/src/core/dartblock_executor.dart';
 import 'package:dartblock_code/src/models/function.dart';
+import 'package:dartblock_code/src/models/function_native.dart';
 import 'package:dartblock_code/src/models/environment.dart';
 import 'package:dartblock_code/src/models/exception.dart';
 import 'package:dartblock_code/src/models/dartblock_value.dart';
@@ -610,7 +613,8 @@ class StatementBlock extends StatementContext {
   @override
   StatementBlock shuffle() {
     return StatementBlock.init(
-      statements: statements..shuffle(),
+      // Do not shuffle the original list.
+      statements: [...statements]..shuffle(),
       isIsolated: isIsolated,
     );
   }
@@ -1291,7 +1295,7 @@ class ForLoopStatement extends StatementContext {
             postStatementString.length - 1,
           );
         }
-        return "for (${initStatement != null ? initStatement!.toScript(language: language) : ""} ${condition.toScript(language: language)}; $postStatementString) {\n${bodyStatements.map((e) => "\t\t\t${e.toScript(language: language)}").join("\n\t")}\n\t\t}";
+        return "for (${initStatement != null ? initStatement!.toScript(language: language) : ";"} ${condition.toScript(language: language)}; $postStatementString) {\n${bodyStatements.map((e) => "\t\t\t${e.toScript(language: language)}").join("\n\t")}\n\t\t}";
     }
   }
 
@@ -1699,9 +1703,44 @@ class FunctionCallStatement
   }) {
     switch (language) {
       case DartBlockTypedLanguage.java:
-        return "$functionName(${arguments.join(", ")});";
+        return "${_toCallScript(isStatement: true, language: language)};";
     }
   }
+
+  /// Export the function call for usage as a value, e.g., in an expression.
+  String toValueScript({
+    DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
+  }) => _toCallScript(isStatement: false, language: language);
+
+  String _toCallScript({
+    required bool isStatement,
+    required DartBlockTypedLanguage language,
+  }) {
+    return nativeFunction?.toCallScript(
+          arguments,
+          isStatement: isStatement,
+          language: language,
+        ) ??
+        "$functionName(${arguments.map((e) => e.toScript(language: language)).join(", ")})";
+  }
+
+  /// The native function which is called, or null for a custom function.
+  ///
+  /// During [DartBlockProgram.toScript], this takes into account that a custom
+  /// function takes precedence over a native function with the same name.
+  @JsonKey(includeToJson: false, includeFromJson: false)
+  DartBlockNativeFunction? get nativeFunction {
+    final customFunctionNames = Zone.current[customFunctionNamesZoneKey];
+    if (customFunctionNames is Set<String> &&
+        customFunctionNames.contains(functionName)) {
+      return null;
+    }
+    return DartBlockNativeFunctions.getByName(functionName);
+  }
+
+  /// Used by [DartBlockProgram.toScript] to provide the names of its functions.
+  @internal
+  static const customFunctionNamesZoneKey = #dartBlockCustomFunctionNames;
 
   @override
   String toString() {
@@ -1753,10 +1792,10 @@ class PrintStatement extends Statement {
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {
-    var valueScript = value.toScript(language: language);
-    if (valueScript.endsWith(';') && valueScript.length > 1) {
-      valueScript = valueScript.substring(0, valueScript.length - 1);
-    }
+    // A single value can be printed as is, whichever its type.
+    final valueScript = value.values.length == 1
+        ? value.values.first.toScript(language: language)
+        : value.toScript(language: language);
     switch (language) {
       case DartBlockTypedLanguage.java:
         return 'System.out.println($valueScript);';

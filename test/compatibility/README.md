@@ -20,8 +20,9 @@ Run them with `flutter test test/compatibility`.
 
 A fixture with a `currently` entry describes a known defect: `expected` is the
 correct behaviour, `currently` is what happens for now. Once the defect is fixed,
-its test fails with a reminder to remove the `currently` entry. Defects which do
-not fit into a fixture are listed in `known_defects_test.dart`.
+its test fails with a reminder to remove the `currently` entry.
+
+There are none at the moment.
 
 ## Adding a fixture
 

@@ -1,0 +1,117 @@
+{
+  "description": "A custom function takes precedence over a native one with the same name.",
+  "writtenBy": "5.0.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "03a77c93-43b2-47d2-9ffa-0563bd0b2674",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "dynamicValue",
+                "dynamicValueType": "functionCall",
+                "customFunctionCall": {
+                  "statementType": "customFunctionCallStatement",
+                  "statementId": "74dced4f-edba-4031-acfd-1761f2f8b122",
+                  "isIsolated": true,
+                  "customFunctionName": "max",
+                  "arguments": [
+                    {
+                      "neoValueType": "expressionValue",
+                      "expressionValueType": "algebraic",
+                      "compositionNode": {
+                        "neoValueNodeType": "algebraic",
+                        "nodeKey": "f17f91db-8184-4f3a-81e8-29786a544004",
+                        "neoValueNumericNodeType": "constant",
+                        "value": 3,
+                        "hasPendingDot": false
+                      }
+                    },
+                    {
+                      "neoValueType": "expressionValue",
+                      "expressionValueType": "algebraic",
+                      "compositionNode": {
+                        "neoValueNodeType": "algebraic",
+                        "nodeKey": "20c84d77-dfec-4b69-9e6a-1b2a13311b7f",
+                        "neoValueNumericNodeType": "constant",
+                        "value": 8,
+                        "hasPendingDot": false
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [
+      {
+        "name": "max",
+        "returnType": "integerType",
+        "parameters": [
+          {
+            "name": "a",
+            "dataType": "integerType"
+          },
+          {
+            "name": "b",
+            "dataType": "integerType"
+          }
+        ],
+        "statements": [
+          {
+            "statementType": "returnStatement",
+            "statementId": "0c2038db-5405-4ee2-bc47-5abaf7d07103",
+            "dataType": "integerType",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "3a7e8a48-e72e-4684-9608-e848f32057cd",
+                "neoValueNumericNodeType": "algebraicOperator",
+                "leftChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "e9a0deab-dbb6-4c08-8c33-f23ffc987807",
+                  "neoValueNumericNodeType": "dynamic",
+                  "value": {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "a"
+                  }
+                },
+                "rightChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "8e050a9e-5619-4b1b-bea7-9b439cac7917",
+                  "neoValueNumericNodeType": "dynamic",
+                  "value": {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "b"
+                  }
+                },
+                "operator": "add"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "11"
+    ],
+    "exception": null
+  }
+}
