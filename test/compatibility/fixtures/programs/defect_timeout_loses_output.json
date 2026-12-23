@@ -1,0 +1,62 @@
+{
+  "description": "An interrupted program still shows what it printed. The reported statement is not specified.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "c7145ef8-56da-4920-b53c-24ae87d54d68",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "before"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "whileLoopStatement",
+          "statementId": "83ce19b2-e343-45df-876a-04d5fbe31822",
+          "isIsolated": false,
+          "isDoWhile": false,
+          "condition": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "boolean",
+            "compositionNode": {
+              "neoValueNodeType": "boolean",
+              "nodeKey": "8ec82a14-d7b9-42d2-8d80-400fd75e3e05",
+              "neoValueLogicalNodeType": "constant",
+              "value": true
+            }
+          },
+          "bodyStatements": []
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "before"
+    ],
+    "exception": {
+      "title": "Infinite Loop",
+      "statementId": null
+    }
+  },
+  "currently": {
+    "console": [],
+    "exception": {
+      "title": "Infinite Loop",
+      "statementId": null
+    }
+  }
+}

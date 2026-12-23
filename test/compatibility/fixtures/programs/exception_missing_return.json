@@ -1,0 +1,65 @@
+{
+  "description": "A function which does not return its value.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "8145c949-7758-4ba2-b18b-bd6a55bc13d8",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "before"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "customFunctionCallStatement",
+          "statementId": "14c1cfba-e70d-4209-b83a-9e9f96cc07fb",
+          "isIsolated": true,
+          "customFunctionName": "f",
+          "arguments": []
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "76c7eddd-38f2-428d-ab38-28200bde0499",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "after"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [
+      {
+        "name": "f",
+        "returnType": "integerType",
+        "parameters": [],
+        "statements": []
+      }
+    ],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "before"
+    ],
+    "exception": {
+      "title": "Function Missing Return Value",
+      "statementId": "14c1cfba-e70d-4209-b83a-9e9f96cc07fb"
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "description": "Comparing two strings.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "variableDeclarationStatement",
+          "statementId": "5023cb65-3e6a-4bd7-b5be-0479bbf271f4",
+          "name": "t",
+          "dataType": "stringType",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "hi"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "ccc2d1dd-dba0-4b2f-b01e-6a443a5c0e02",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "boolean",
+                "compositionNode": {
+                  "neoValueNodeType": "boolean",
+                  "nodeKey": "70129526-caef-43a9-8853-45974ba6a0bf",
+                  "neoValueLogicalNodeType": "equalityOperator",
+                  "leftChild": {
+                    "neoValueNodeType": "boolean",
+                    "nodeKey": "9c8671e2-c59a-4b1d-b11e-0ea54c9fa0ce",
+                    "neoValueLogicalNodeType": "generic",
+                    "neoValueLogicalGenericNodeType": "concatenation",
+                    "value": {
+                      "neoValueType": "concatenationValue",
+                      "values": [
+                        {
+                          "neoValueType": "dynamicValue",
+                          "dynamicValueType": "variable",
+                          "name": "t"
+                        }
+                      ]
+                    }
+                  },
+                  "rightChild": {
+                    "neoValueNodeType": "boolean",
+                    "nodeKey": "bd219ec6-52fa-4627-9979-dac9a21f9bec",
+                    "neoValueLogicalNodeType": "generic",
+                    "neoValueLogicalGenericNodeType": "concatenation",
+                    "value": {
+                      "neoValueType": "concatenationValue",
+                      "values": [
+                        {
+                          "neoValueType": "stringValue",
+                          "value": "hi"
+                        }
+                      ]
+                    }
+                  },
+                  "operator": "equal"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "1e2de0b4-6f8f-4416-bc6e-a760edcf0774",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "boolean",
+                "compositionNode": {
+                  "neoValueNodeType": "boolean",
+                  "nodeKey": "45b47eea-5728-4811-8081-6945c7d565a6",
+                  "neoValueLogicalNodeType": "equalityOperator",
+                  "leftChild": {
+                    "neoValueNodeType": "boolean",
+                    "nodeKey": "62050d88-d148-4950-b134-461894e8f985",
+                    "neoValueLogicalNodeType": "generic",
+                    "neoValueLogicalGenericNodeType": "concatenation",
+                    "value": {
+                      "neoValueType": "concatenationValue",
+                      "values": [
+                        {
+                          "neoValueType": "dynamicValue",
+                          "dynamicValueType": "variable",
+                          "name": "t"
+                        }
+                      ]
+                    }
+                  },
+                  "rightChild": {
+                    "neoValueNodeType": "boolean",
+                    "nodeKey": "01a9fc72-2e11-49fa-af3a-fdc61d3c85bd",
+                    "neoValueLogicalNodeType": "generic",
+                    "neoValueLogicalGenericNodeType": "concatenation",
+                    "value": {
+                      "neoValueType": "concatenationValue",
+                      "values": [
+                        {
+                          "neoValueType": "stringValue",
+                          "value": "hi"
+                        }
+                      ]
+                    }
+                  },
+                  "operator": "notEqual"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "true",
+      "false"
+    ],
+    "exception": null
+  },
+  "currently": {
+    "loads": false
+  }
+}

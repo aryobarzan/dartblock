@@ -1,0 +1,108 @@
+{
+  "description": "Assigning a function call must only call it once.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "variableDeclarationStatement",
+          "statementId": "c0363f67-0c46-4e73-ad1a-73d63611949a",
+          "name": "x",
+          "dataType": "integerType",
+          "value": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "algebraic",
+            "compositionNode": {
+              "neoValueNodeType": "algebraic",
+              "nodeKey": "d07fdccb-4a44-4e8c-a615-a8edfcbe28ca",
+              "neoValueNumericNodeType": "dynamic",
+              "value": {
+                "neoValueType": "dynamicValue",
+                "dynamicValueType": "functionCall",
+                "customFunctionCall": {
+                  "statementType": "customFunctionCallStatement",
+                  "statementId": "06cfdc58-ebbb-43bb-ba93-5494fa06101a",
+                  "isIsolated": true,
+                  "customFunctionName": "f",
+                  "arguments": []
+                }
+              }
+            }
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "e53a16fa-9d6e-4242-8261-18747704557d",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "dynamicValue",
+                "dynamicValueType": "variable",
+                "name": "x"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [
+      {
+        "name": "f",
+        "returnType": "integerType",
+        "parameters": [],
+        "statements": [
+          {
+            "statementType": "printStatement",
+            "statementId": "714b5778-83ad-4131-ba4c-73e9a36c2889",
+            "value": {
+              "neoValueType": "concatenationValue",
+              "values": [
+                {
+                  "neoValueType": "stringValue",
+                  "value": "called"
+                }
+              ]
+            }
+          },
+          {
+            "statementType": "returnStatement",
+            "statementId": "b1a9e5c5-6daf-45d1-824d-18e13d925195",
+            "dataType": "integerType",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "232bda3f-27ee-4891-b144-5a61f3cd3905",
+                "neoValueNumericNodeType": "constant",
+                "value": 1,
+                "hasPendingDot": false
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "called",
+      "1"
+    ],
+    "exception": null
+  },
+  "currently": {
+    "console": [
+      "called",
+      "called",
+      "1"
+    ],
+    "exception": null
+  }
+}

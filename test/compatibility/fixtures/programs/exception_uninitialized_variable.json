@@ -1,0 +1,94 @@
+{
+  "description": "Calculating with a variable without a value.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "5bf8dac3-4e3b-470a-9515-550391e702cc",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "before"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "variableDeclarationStatement",
+          "statementId": "0dde77b9-b822-491e-8c6d-ca7d291bb15e",
+          "name": "u",
+          "dataType": "integerType",
+          "value": null
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "e6e0db26-4a40-4690-a39f-9cfce4787354",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "algebraic",
+                "compositionNode": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "fddd3fbc-006e-43cb-9738-ea3d19c85356",
+                  "neoValueNumericNodeType": "algebraicOperator",
+                  "leftChild": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "fdd4e4f5-4434-4ff9-81b6-b159f471b562",
+                    "neoValueNumericNodeType": "dynamic",
+                    "value": {
+                      "neoValueType": "dynamicValue",
+                      "dynamicValueType": "variable",
+                      "name": "u"
+                    }
+                  },
+                  "rightChild": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "ad80815c-2349-42d4-877f-64a138d735fc",
+                    "neoValueNumericNodeType": "constant",
+                    "value": 1,
+                    "hasPendingDot": false
+                  },
+                  "operator": "add"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "100f957e-4472-45fd-ac23-cf7ed2a116de",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "after"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "before"
+    ],
+    "exception": {
+      "title": "Value Type Mismatch",
+      "statementId": "e6e0db26-4a40-4690-a39f-9cfce4787354"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "description": "Calling a function with too few arguments.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "799607b9-3daf-4ffa-8feb-6733734f3777",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "before"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "customFunctionCallStatement",
+          "statementId": "d07dba7b-9de4-48b6-b2d0-2420c57fe78d",
+          "isIsolated": true,
+          "customFunctionName": "f",
+          "arguments": []
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "f48b280e-bee9-4836-94dc-06d52cf222e7",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "after"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [
+      {
+        "name": "f",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "a",
+            "dataType": "integerType"
+          }
+        ],
+        "statements": []
+      }
+    ],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "before"
+    ],
+    "exception": {
+      "title": "Function Arguments Missing",
+      "statementId": "d07dba7b-9de4-48b6-b2d0-2420c57fe78d"
+    }
+  }
+}

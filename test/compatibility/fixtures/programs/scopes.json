@@ -1,0 +1,594 @@
+{
+  "description": "Variables end with their block, so names can be reused afterwards.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "forLoopStatement",
+          "statementId": "5015b803-bb71-4603-9bdb-5b5f38424a14",
+          "isIsolated": false,
+          "initStatement": {
+            "statementType": "variableDeclarationStatement",
+            "statementId": "d8468c75-e6c0-4875-842c-2a6c41815313",
+            "name": "i",
+            "dataType": "integerType",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "5dddfcf4-ad70-4d4a-81ec-55d24effac1b",
+                "neoValueNumericNodeType": "constant",
+                "value": 0,
+                "hasPendingDot": false
+              }
+            }
+          },
+          "condition": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "boolean",
+            "compositionNode": {
+              "neoValueNodeType": "boolean",
+              "nodeKey": "62b6ed41-b828-425a-9f3d-9ae10abc08ad",
+              "neoValueLogicalNodeType": "numericComparisonOperator",
+              "leftChild": {
+                "neoValueNodeType": "boolean",
+                "nodeKey": "d30c2272-87f0-4ae5-8eaa-b9b4c518ed70",
+                "neoValueLogicalNodeType": "generic",
+                "neoValueLogicalGenericNodeType": "number",
+                "value": {
+                  "neoValueType": "expressionValue",
+                  "expressionValueType": "algebraic",
+                  "compositionNode": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "a42175c2-b8d4-4243-bcda-4f7bb6f10f01",
+                    "neoValueNumericNodeType": "dynamic",
+                    "value": {
+                      "neoValueType": "dynamicValue",
+                      "dynamicValueType": "variable",
+                      "name": "i"
+                    }
+                  }
+                }
+              },
+              "rightChild": {
+                "neoValueNodeType": "boolean",
+                "nodeKey": "1a552059-bbeb-4b2f-9e73-032c942b4ae5",
+                "neoValueLogicalNodeType": "generic",
+                "neoValueLogicalGenericNodeType": "number",
+                "value": {
+                  "neoValueType": "expressionValue",
+                  "expressionValueType": "algebraic",
+                  "compositionNode": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "ba9af4d0-19d8-4186-af1e-2c70f21c39a9",
+                    "neoValueNumericNodeType": "constant",
+                    "value": 2,
+                    "hasPendingDot": false
+                  }
+                }
+              },
+              "operator": "less"
+            }
+          },
+          "postStatement": {
+            "statementType": "variableAssignmentStatement",
+            "statementId": "2842a069-fb16-4ead-b0ce-9da01629a076",
+            "name": "i",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "ae0c910d-f2ac-4a71-83e9-340ba569b760",
+                "neoValueNumericNodeType": "algebraicOperator",
+                "leftChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "159ab53f-8f18-4266-a409-7310e987b71b",
+                  "neoValueNumericNodeType": "dynamic",
+                  "value": {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "i"
+                  }
+                },
+                "rightChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "e5620f83-781f-48b3-af7f-f1390bb401e0",
+                  "neoValueNumericNodeType": "constant",
+                  "value": 1,
+                  "hasPendingDot": false
+                },
+                "operator": "add"
+              }
+            }
+          },
+          "bodyStatements": [
+            {
+              "statementType": "printStatement",
+              "statementId": "c0a796c3-71ab-456f-8dac-443229685173",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "i"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "statementType": "forLoopStatement",
+          "statementId": "ae29c714-c6ae-4659-9780-c36ba779b7ca",
+          "isIsolated": false,
+          "initStatement": {
+            "statementType": "variableDeclarationStatement",
+            "statementId": "73200414-14de-463d-87e5-c2ccaccc740a",
+            "name": "i",
+            "dataType": "integerType",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "58f0fbec-346b-42db-917a-4ee55f4d1b97",
+                "neoValueNumericNodeType": "constant",
+                "value": 0,
+                "hasPendingDot": false
+              }
+            }
+          },
+          "condition": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "boolean",
+            "compositionNode": {
+              "neoValueNodeType": "boolean",
+              "nodeKey": "d4cc72da-d23d-40d8-890b-45ee7785dfba",
+              "neoValueLogicalNodeType": "numericComparisonOperator",
+              "leftChild": {
+                "neoValueNodeType": "boolean",
+                "nodeKey": "6c9a4251-3175-419e-8d98-0af873213e21",
+                "neoValueLogicalNodeType": "generic",
+                "neoValueLogicalGenericNodeType": "number",
+                "value": {
+                  "neoValueType": "expressionValue",
+                  "expressionValueType": "algebraic",
+                  "compositionNode": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "a36d7150-88c4-4c01-b4f4-f4af881b7b6f",
+                    "neoValueNumericNodeType": "dynamic",
+                    "value": {
+                      "neoValueType": "dynamicValue",
+                      "dynamicValueType": "variable",
+                      "name": "i"
+                    }
+                  }
+                }
+              },
+              "rightChild": {
+                "neoValueNodeType": "boolean",
+                "nodeKey": "23f9c8cd-4cda-41ee-9e83-ed6442959d4e",
+                "neoValueLogicalNodeType": "generic",
+                "neoValueLogicalGenericNodeType": "number",
+                "value": {
+                  "neoValueType": "expressionValue",
+                  "expressionValueType": "algebraic",
+                  "compositionNode": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "7b193e7a-c2ed-4b0e-a1dd-8b92690c798e",
+                    "neoValueNumericNodeType": "constant",
+                    "value": 2,
+                    "hasPendingDot": false
+                  }
+                }
+              },
+              "operator": "less"
+            }
+          },
+          "postStatement": {
+            "statementType": "variableAssignmentStatement",
+            "statementId": "28aef597-3707-4b43-8cc9-423365038d46",
+            "name": "i",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "1bef9fe0-9fee-4702-b044-874385402c87",
+                "neoValueNumericNodeType": "algebraicOperator",
+                "leftChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "75ad881b-f1ba-40f9-bf9b-7846cf93b8f3",
+                  "neoValueNumericNodeType": "dynamic",
+                  "value": {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "i"
+                  }
+                },
+                "rightChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "6ce795c4-ae9c-4e69-b3ee-33fb5edbbc60",
+                  "neoValueNumericNodeType": "constant",
+                  "value": 1,
+                  "hasPendingDot": false
+                },
+                "operator": "add"
+              }
+            }
+          },
+          "bodyStatements": [
+            {
+              "statementType": "printStatement",
+              "statementId": "31f4a175-7641-4969-b37b-09848cff1eb2",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "i"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "statementType": "ifElseStatement",
+          "statementId": "d2d4114e-b891-4132-92d4-bf5e519538f6",
+          "ifCondition": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "boolean",
+            "compositionNode": {
+              "neoValueNodeType": "boolean",
+              "nodeKey": "8ec82a14-d7b9-42d2-8d80-400fd75e3e05",
+              "neoValueLogicalNodeType": "constant",
+              "value": true
+            }
+          },
+          "ifThenStatementBlock": {
+            "statementType": "statementBlockStatement",
+            "statementId": "961442b5-77a0-48d1-983b-71673c53588f",
+            "isIsolated": false,
+            "statements": [
+              {
+                "statementType": "variableDeclarationStatement",
+                "statementId": "a3864018-5e42-42b0-8df6-42185b113072",
+                "name": "t",
+                "dataType": "integerType",
+                "value": {
+                  "neoValueType": "expressionValue",
+                  "expressionValueType": "algebraic",
+                  "compositionNode": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "4522e2ab-1b5d-4763-ba5f-d444eae2a694",
+                    "neoValueNumericNodeType": "constant",
+                    "value": 1,
+                    "hasPendingDot": false
+                  }
+                }
+              },
+              {
+                "statementType": "printStatement",
+                "statementId": "77126775-a527-4ea9-9ba2-72e4ca7f95c8",
+                "value": {
+                  "neoValueType": "concatenationValue",
+                  "values": [
+                    {
+                      "neoValueType": "dynamicValue",
+                      "dynamicValueType": "variable",
+                      "name": "t"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "elseIfStatementBlocks": [],
+          "elseStatementBlock": {
+            "statementType": "statementBlockStatement",
+            "statementId": "d91dc87d-db36-4ed2-b3aa-8b3e085cca0f",
+            "isIsolated": false,
+            "statements": []
+          }
+        },
+        {
+          "statementType": "ifElseStatement",
+          "statementId": "cf22144c-e085-431b-95fe-859cc54f8424",
+          "ifCondition": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "boolean",
+            "compositionNode": {
+              "neoValueNodeType": "boolean",
+              "nodeKey": "8ec82a14-d7b9-42d2-8d80-400fd75e3e05",
+              "neoValueLogicalNodeType": "constant",
+              "value": true
+            }
+          },
+          "ifThenStatementBlock": {
+            "statementType": "statementBlockStatement",
+            "statementId": "d03a3b2c-7fb7-45d8-8141-818211bb1092",
+            "isIsolated": false,
+            "statements": [
+              {
+                "statementType": "variableDeclarationStatement",
+                "statementId": "4a0c99a7-d66c-4d29-abaf-6a1ade12a3f0",
+                "name": "t",
+                "dataType": "stringType",
+                "value": {
+                  "neoValueType": "concatenationValue",
+                  "values": [
+                    {
+                      "neoValueType": "stringValue",
+                      "value": "again"
+                    }
+                  ]
+                }
+              },
+              {
+                "statementType": "printStatement",
+                "statementId": "08cb3f5b-5d7c-4b8d-a77f-f61fce0ab98f",
+                "value": {
+                  "neoValueType": "concatenationValue",
+                  "values": [
+                    {
+                      "neoValueType": "dynamicValue",
+                      "dynamicValueType": "variable",
+                      "name": "t"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "elseIfStatementBlocks": [],
+          "elseStatementBlock": {
+            "statementType": "statementBlockStatement",
+            "statementId": "92febf7c-dff1-43a3-bccc-cda41a2250d4",
+            "isIsolated": false,
+            "statements": []
+          }
+        },
+        {
+          "statementType": "forLoopStatement",
+          "statementId": "64e059a3-d05f-4f7d-918f-911a686840fb",
+          "isIsolated": false,
+          "initStatement": {
+            "statementType": "variableDeclarationStatement",
+            "statementId": "2a88379e-7951-4b1c-8b91-79a3e3789eed",
+            "name": "i",
+            "dataType": "integerType",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "f378a52e-2ebb-4597-95b1-195a3a1e3371",
+                "neoValueNumericNodeType": "constant",
+                "value": 0,
+                "hasPendingDot": false
+              }
+            }
+          },
+          "condition": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "boolean",
+            "compositionNode": {
+              "neoValueNodeType": "boolean",
+              "nodeKey": "31e6bf3d-8ccc-430b-9c89-4efb672d706d",
+              "neoValueLogicalNodeType": "numericComparisonOperator",
+              "leftChild": {
+                "neoValueNodeType": "boolean",
+                "nodeKey": "c37e009d-2a4c-4b92-b20a-dd1927e8fec5",
+                "neoValueLogicalNodeType": "generic",
+                "neoValueLogicalGenericNodeType": "number",
+                "value": {
+                  "neoValueType": "expressionValue",
+                  "expressionValueType": "algebraic",
+                  "compositionNode": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "8309b82b-d13b-4a8e-b98b-1e5d812536f5",
+                    "neoValueNumericNodeType": "dynamic",
+                    "value": {
+                      "neoValueType": "dynamicValue",
+                      "dynamicValueType": "variable",
+                      "name": "i"
+                    }
+                  }
+                }
+              },
+              "rightChild": {
+                "neoValueNodeType": "boolean",
+                "nodeKey": "587ade3a-c574-4a00-beb6-7a3fd9e9381f",
+                "neoValueLogicalNodeType": "generic",
+                "neoValueLogicalGenericNodeType": "number",
+                "value": {
+                  "neoValueType": "expressionValue",
+                  "expressionValueType": "algebraic",
+                  "compositionNode": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "7e5113c0-d357-4bf8-9899-1bf2feb60e19",
+                    "neoValueNumericNodeType": "constant",
+                    "value": 3,
+                    "hasPendingDot": false
+                  }
+                }
+              },
+              "operator": "less"
+            }
+          },
+          "postStatement": {
+            "statementType": "variableAssignmentStatement",
+            "statementId": "13119c1f-9ed6-4aa1-ab46-47962177692f",
+            "name": "i",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "0a61c99d-4ae2-490e-a5c0-c62e09bb5fba",
+                "neoValueNumericNodeType": "algebraicOperator",
+                "leftChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "2055cec7-5713-4b0b-8fc3-0a2a5e825c53",
+                  "neoValueNumericNodeType": "dynamic",
+                  "value": {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "i"
+                  }
+                },
+                "rightChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "7bac8f5c-c496-430b-8c42-9d02e2fdaa46",
+                  "neoValueNumericNodeType": "constant",
+                  "value": 1,
+                  "hasPendingDot": false
+                },
+                "operator": "add"
+              }
+            }
+          },
+          "bodyStatements": [
+            {
+              "statementType": "ifElseStatement",
+              "statementId": "0be8c354-18f2-4059-bd12-6ba0aaa11fb2",
+              "ifCondition": {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "boolean",
+                "compositionNode": {
+                  "neoValueNodeType": "boolean",
+                  "nodeKey": "d2788e7b-19d4-4d73-adf3-ff160b38cf5f",
+                  "neoValueLogicalNodeType": "numericComparisonOperator",
+                  "leftChild": {
+                    "neoValueNodeType": "boolean",
+                    "nodeKey": "687185c5-e617-425c-9700-a96a2f67939f",
+                    "neoValueLogicalNodeType": "generic",
+                    "neoValueLogicalGenericNodeType": "number",
+                    "value": {
+                      "neoValueType": "expressionValue",
+                      "expressionValueType": "algebraic",
+                      "compositionNode": {
+                        "neoValueNodeType": "algebraic",
+                        "nodeKey": "e9d259c8-e1f9-4e87-a591-f8ceeae42869",
+                        "neoValueNumericNodeType": "dynamic",
+                        "value": {
+                          "neoValueType": "dynamicValue",
+                          "dynamicValueType": "variable",
+                          "name": "i"
+                        }
+                      }
+                    }
+                  },
+                  "rightChild": {
+                    "neoValueNodeType": "boolean",
+                    "nodeKey": "c5f2435e-44e0-4120-adce-74ab0dc174bd",
+                    "neoValueLogicalNodeType": "generic",
+                    "neoValueLogicalGenericNodeType": "number",
+                    "value": {
+                      "neoValueType": "expressionValue",
+                      "expressionValueType": "algebraic",
+                      "compositionNode": {
+                        "neoValueNodeType": "algebraic",
+                        "nodeKey": "d01de112-531f-4edc-b6f7-7884b505afc8",
+                        "neoValueNumericNodeType": "constant",
+                        "value": 1,
+                        "hasPendingDot": false
+                      }
+                    }
+                  },
+                  "operator": "greaterOrEqual"
+                }
+              },
+              "ifThenStatementBlock": {
+                "statementType": "statementBlockStatement",
+                "statementId": "3fdfe8a3-b442-4d38-89f7-6576f3a2f29d",
+                "isIsolated": false,
+                "statements": [
+                  {
+                    "statementType": "variableDeclarationStatement",
+                    "statementId": "2182eca9-c515-4748-9036-86c55f877437",
+                    "name": "inner",
+                    "dataType": "integerType",
+                    "value": {
+                      "neoValueType": "expressionValue",
+                      "expressionValueType": "algebraic",
+                      "compositionNode": {
+                        "neoValueNodeType": "algebraic",
+                        "nodeKey": "4e3fbc51-f876-4d9c-a6e9-c17db9a625c4",
+                        "neoValueNumericNodeType": "algebraicOperator",
+                        "leftChild": {
+                          "neoValueNodeType": "algebraic",
+                          "nodeKey": "db1f8f22-edbd-41ff-ba3d-0dda35ab7417",
+                          "neoValueNumericNodeType": "dynamic",
+                          "value": {
+                            "neoValueType": "dynamicValue",
+                            "dynamicValueType": "variable",
+                            "name": "i"
+                          }
+                        },
+                        "rightChild": {
+                          "neoValueNodeType": "algebraic",
+                          "nodeKey": "e62ffa13-65e6-44dc-8697-9898797bf09c",
+                          "neoValueNumericNodeType": "constant",
+                          "value": 10,
+                          "hasPendingDot": false
+                        },
+                        "operator": "multiply"
+                      }
+                    }
+                  },
+                  {
+                    "statementType": "printStatement",
+                    "statementId": "4cd0f2a9-4ff6-4b99-8e82-375ddd011bf5",
+                    "value": {
+                      "neoValueType": "concatenationValue",
+                      "values": [
+                        {
+                          "neoValueType": "dynamicValue",
+                          "dynamicValueType": "variable",
+                          "name": "inner"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "elseIfStatementBlocks": [],
+              "elseStatementBlock": {
+                "statementType": "statementBlockStatement",
+                "statementId": "08c1070a-9ac8-4d99-b2f8-4c429c5c4670",
+                "isIsolated": false,
+                "statements": []
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "0",
+      "1",
+      "0",
+      "1",
+      "1",
+      "again",
+      "10",
+      "20"
+    ],
+    "exception": null
+  }
+}

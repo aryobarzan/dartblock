@@ -1,0 +1,169 @@
+{
+  "description": "An int assigned to a double becomes a double.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "variableDeclarationStatement",
+          "statementId": "e1c56e4d-ec85-43b7-adcf-6c39e26a7ae3",
+          "name": "d",
+          "dataType": "doubleType",
+          "value": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "algebraic",
+            "compositionNode": {
+              "neoValueNodeType": "algebraic",
+              "nodeKey": "5dd7d6dd-e56a-497a-af03-5c02b957ede0",
+              "neoValueNumericNodeType": "constant",
+              "value": 5,
+              "hasPendingDot": false
+            }
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "26e0bb9f-3a7e-4a08-b46c-78964509a47b",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "algebraic",
+                "compositionNode": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "b87ec482-a839-4548-b0c0-61cb12160977",
+                  "neoValueNumericNodeType": "algebraicOperator",
+                  "leftChild": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "33038034-b211-432f-9b8e-e1b943d19e7d",
+                    "neoValueNumericNodeType": "dynamic",
+                    "value": {
+                      "neoValueType": "dynamicValue",
+                      "dynamicValueType": "variable",
+                      "name": "d"
+                    }
+                  },
+                  "rightChild": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "044b6878-c485-472e-ab60-4a8a686cc805",
+                    "neoValueNumericNodeType": "constant",
+                    "value": 2,
+                    "hasPendingDot": false
+                  },
+                  "operator": "divide"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "b9a9bd79-5fbc-4060-ac2b-283b7768329d",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "algebraic",
+                "compositionNode": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "803ff401-a406-43da-a4fe-320a87d0a312",
+                  "neoValueNumericNodeType": "dynamic",
+                  "value": {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "functionCall",
+                    "customFunctionCall": {
+                      "statementType": "customFunctionCallStatement",
+                      "statementId": "40f62a1d-2853-4bda-a0d5-f252905664ff",
+                      "isIsolated": true,
+                      "customFunctionName": "half",
+                      "arguments": [
+                        {
+                          "neoValueType": "expressionValue",
+                          "expressionValueType": "algebraic",
+                          "compositionNode": {
+                            "neoValueNodeType": "algebraic",
+                            "nodeKey": "a4b0f0f6-3913-4fc7-b982-0301d5bd5d02",
+                            "neoValueNumericNodeType": "constant",
+                            "value": 5,
+                            "hasPendingDot": false
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [
+      {
+        "name": "half",
+        "returnType": "doubleType",
+        "parameters": [
+          {
+            "name": "x",
+            "dataType": "doubleType"
+          }
+        ],
+        "statements": [
+          {
+            "statementType": "returnStatement",
+            "statementId": "f9b797ef-90fe-4baf-9664-0847f3fa2b17",
+            "dataType": "doubleType",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "0b0877d3-3717-44c7-88e9-dca97f6d24d0",
+                "neoValueNumericNodeType": "algebraicOperator",
+                "leftChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "bc84396e-ee73-4d01-833c-2e24b9f4a10b",
+                  "neoValueNumericNodeType": "dynamic",
+                  "value": {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "x"
+                  }
+                },
+                "rightChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "bf6f9681-63ee-494b-b53e-e265deb8ab7e",
+                  "neoValueNumericNodeType": "constant",
+                  "value": 2,
+                  "hasPendingDot": false
+                },
+                "operator": "divide"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "2.5",
+      "2.5"
+    ],
+    "exception": null
+  },
+  "currently": {
+    "console": [
+      "2",
+      "2"
+    ],
+    "exception": null
+  }
+}

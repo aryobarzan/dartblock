@@ -1,0 +1,168 @@
+{
+  "description": "Script schema.",
+  "writtenBy": "4.1.0",
+  "evaluator": {
+    "schemas": [
+      {
+        "schemaType": "script",
+        "isEnabled": true,
+        "similarityThreshold": 0.9
+      }
+    ]
+  },
+  "solution": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "variableDeclarationStatement",
+          "statementId": "7cbaeff7-edc8-437d-b2be-13b77cd7189b",
+          "name": "x",
+          "dataType": "integerType",
+          "value": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "algebraic",
+            "compositionNode": {
+              "neoValueNodeType": "algebraic",
+              "nodeKey": "f482833a-e048-452c-87c4-97389e688781",
+              "neoValueNumericNodeType": "constant",
+              "value": 1,
+              "hasPendingDot": false
+            }
+          }
+        },
+        {
+          "statementType": "variableDeclarationStatement",
+          "statementId": "9fa36588-cd9a-4351-be92-3841490d923e",
+          "name": "y",
+          "dataType": "integerType",
+          "value": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "algebraic",
+            "compositionNode": {
+              "neoValueNodeType": "algebraic",
+              "nodeKey": "db97af1b-7452-46dc-a2f4-760c7c68cf07",
+              "neoValueNumericNodeType": "constant",
+              "value": 2,
+              "hasPendingDot": false
+            }
+          }
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "answers": [
+    {
+      "name": "identical",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": [
+            {
+              "statementType": "variableDeclarationStatement",
+              "statementId": "457315d7-0888-4f8b-a811-215b7545d9f6",
+              "name": "x",
+              "dataType": "integerType",
+              "value": {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "algebraic",
+                "compositionNode": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "f482833a-e048-452c-87c4-97389e688781",
+                  "neoValueNumericNodeType": "constant",
+                  "value": 1,
+                  "hasPendingDot": false
+                }
+              }
+            },
+            {
+              "statementType": "variableDeclarationStatement",
+              "statementId": "aca4b2f5-2258-4689-ba9a-a14c8ce5841d",
+              "name": "y",
+              "dataType": "integerType",
+              "value": {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "algebraic",
+                "compositionNode": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "db97af1b-7452-46dc-a2f4-760c7c68cf07",
+                  "neoValueNumericNodeType": "constant",
+                  "value": 2,
+                  "hasPendingDot": false
+                }
+              }
+            }
+          ]
+        },
+        "customFunctions": [],
+        "version": 1
+      },
+      "isCorrect": true
+    },
+    {
+      "name": "different",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": [
+            {
+              "statementType": "printStatement",
+              "statementId": "9f97f910-bd40-43b0-bc75-be96d9640ff4",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "something else entirely"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "customFunctions": [],
+        "version": 1
+      },
+      "isCorrect": false
+    }
+  ],
+  "storedResults": [
+    {
+      "evaluations": [
+        {
+          "evaluationType": "script",
+          "isCorrect": true,
+          "neoTechException": null,
+          "matchScore": 1.0,
+          "similarityThreshold": 0.9,
+          "solutionScript": "class Launcher {\n\tpublic static void main(String[] args) {\n\t\tint x = 1;\n\t\tint y = 2;\n\t}\n}",
+          "answerScript": "class Launcher {\n\tpublic static void main(String[] args) {\n\t\tint x = 1;\n\t\tint y = 2;\n\t}\n}"
+        }
+      ]
+    },
+    {
+      "evaluations": [
+        {
+          "evaluationType": "script",
+          "isCorrect": false,
+          "neoTechException": null,
+          "matchScore": 0.6607142857142857,
+          "similarityThreshold": 0.9,
+          "solutionScript": "class Launcher {\n\tpublic static void main(String[] args) {\n\t\tint x = 1;\n\t\tint y = 2;\n\t}\n}",
+          "answerScript": "class Launcher {\n\tpublic static void main(String[] args) {\n\t\tSystem.out.println(\"something else entirely\");\n\t}\n}"
+        }
+      ]
+    }
+  ]
+}

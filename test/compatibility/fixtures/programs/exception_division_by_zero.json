@@ -1,0 +1,84 @@
+{
+  "description": "Division by zero.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "b4f20037-08b3-4048-9c1c-96c45118d23d",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "before"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "6c252a41-fce8-472f-bbf2-7871711caa80",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "algebraic",
+                "compositionNode": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "19095c24-6efb-409f-9941-e1bf210a39d2",
+                  "neoValueNumericNodeType": "algebraicOperator",
+                  "leftChild": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "3e4bc3be-aa00-49d7-92b2-1365c77cb432",
+                    "neoValueNumericNodeType": "constant",
+                    "value": 1,
+                    "hasPendingDot": false
+                  },
+                  "rightChild": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "2a5c2c61-7c6b-408c-92ea-2f6a8cfa6611",
+                    "neoValueNumericNodeType": "constant",
+                    "value": 0,
+                    "hasPendingDot": false
+                  },
+                  "operator": "divide"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "5916710b-b312-4696-908e-aa68a0dd5e2e",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "after"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "before"
+    ],
+    "exception": {
+      "title": "Malformed Algebraic Expression",
+      "statementId": "6c252a41-fce8-472f-bbf2-7871711caa80"
+    }
+  }
+}

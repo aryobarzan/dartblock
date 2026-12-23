@@ -1,0 +1,97 @@
+{
+  "description": "Print schema with a blank line.",
+  "writtenBy": "4.1.0",
+  "evaluator": {
+    "schemas": [
+      {
+        "schemaType": "print",
+        "isEnabled": true,
+        "similarityThreshold": 0.9
+      }
+    ]
+  },
+  "solution": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "34dfd4ba-47bd-4768-98eb-5f8f4c7e5520",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": ""
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "5f7e2b2a-4aa3-459a-a823-c7f8724fd594",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "a"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "answers": [
+    {
+      "name": "identical",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": [
+            {
+              "statementType": "printStatement",
+              "statementId": "0f8f3a18-9037-432f-b03d-52de3f531560",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": ""
+                  }
+                ]
+              }
+            },
+            {
+              "statementType": "printStatement",
+              "statementId": "08426de0-8703-49b1-99b7-9ebd66bd9b2a",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "a"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "customFunctions": [],
+        "version": 1
+      },
+      "isCorrect": true,
+      "currently": false
+    }
+  ],
+  "storedResults": []
+}

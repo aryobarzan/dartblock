@@ -1,0 +1,85 @@
+{
+  "description": "Declaring the same variable twice.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "817b32da-8c83-4d2c-b1d9-790e20ccd6bb",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "before"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "variableDeclarationStatement",
+          "statementId": "be03a7ba-cde9-41b3-8005-45d0437f8cb0",
+          "name": "x",
+          "dataType": "integerType",
+          "value": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "algebraic",
+            "compositionNode": {
+              "neoValueNodeType": "algebraic",
+              "nodeKey": "7880b9e9-0dfe-4fca-b97b-49dc21d732f9",
+              "neoValueNumericNodeType": "constant",
+              "value": 1,
+              "hasPendingDot": false
+            }
+          }
+        },
+        {
+          "statementType": "variableDeclarationStatement",
+          "statementId": "33ef9803-b574-46e2-9551-40823b2e84ec",
+          "name": "x",
+          "dataType": "integerType",
+          "value": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "algebraic",
+            "compositionNode": {
+              "neoValueNodeType": "algebraic",
+              "nodeKey": "2315da3f-e3e0-46bd-86bd-d97b0a5fcc1f",
+              "neoValueNumericNodeType": "constant",
+              "value": 2,
+              "hasPendingDot": false
+            }
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "1a2f7aca-972c-4030-9cd9-847ff3697789",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "after"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "before"
+    ],
+    "exception": {
+      "title": "Variable Already Declared",
+      "statementId": "33ef9803-b574-46e2-9551-40823b2e84ec"
+    }
+  }
+}

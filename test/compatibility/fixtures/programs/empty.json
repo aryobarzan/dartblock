@@ -1,0 +1,19 @@
+{
+  "description": "A program without any statements.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": []
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "expected": {
+    "console": [],
+    "exception": null
+  }
+}

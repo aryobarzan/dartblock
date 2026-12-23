@@ -1,0 +1,66 @@
+{
+  "description": "Declaring an int with a String.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "6276d9f6-bcb8-4f8e-9c40-d65fdf7b9adb",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "before"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "variableDeclarationStatement",
+          "statementId": "d94696c9-c4b2-4160-9cc0-a16553e3bdc5",
+          "name": "x",
+          "dataType": "integerType",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "text"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "77a60a8c-4715-4a6f-a9cc-a0a5bc0b1153",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "after"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "before"
+    ],
+    "exception": {
+      "title": "Value Type Mismatch",
+      "statementId": "d94696c9-c4b2-4160-9cc0-a16553e3bdc5"
+    }
+  }
+}

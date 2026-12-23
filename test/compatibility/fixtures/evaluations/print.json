@@ -1,0 +1,433 @@
+{
+  "description": "Print schema.",
+  "writtenBy": "4.1.0",
+  "evaluator": {
+    "schemas": [
+      {
+        "schemaType": "print",
+        "isEnabled": true,
+        "similarityThreshold": 0.9
+      }
+    ]
+  },
+  "solution": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "8a7db667-227c-4fd8-aa85-125edaa34138",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "one"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "9e9bb6c5-c8da-480d-9f13-8e3b7df21024",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "two"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "answers": [
+    {
+      "name": "identical",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": [
+            {
+              "statementType": "printStatement",
+              "statementId": "ea2a6db5-b5f6-4204-a575-6861ac10157d",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "one"
+                  }
+                ]
+              }
+            },
+            {
+              "statementType": "printStatement",
+              "statementId": "17703bfe-23e0-455f-9a31-8d93e1331026",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "two"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "customFunctions": [],
+        "version": 1
+      },
+      "isCorrect": true
+    },
+    {
+      "name": "other order",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": [
+            {
+              "statementType": "printStatement",
+              "statementId": "cd42f322-fd81-48d6-91a3-556014ef2580",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "two"
+                  }
+                ]
+              }
+            },
+            {
+              "statementType": "printStatement",
+              "statementId": "db8fcb80-7a7f-4d50-9e67-153ea25620f4",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "one"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "customFunctions": [],
+        "version": 1
+      },
+      "isCorrect": false
+    },
+    {
+      "name": "missing line",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": [
+            {
+              "statementType": "printStatement",
+              "statementId": "351aa643-39c1-4ce6-8aa7-373b117d09fc",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "one"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "customFunctions": [],
+        "version": 1
+      },
+      "isCorrect": false
+    },
+    {
+      "name": "extra line",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": [
+            {
+              "statementType": "printStatement",
+              "statementId": "74064302-a897-44e9-adea-13e4552060d6",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "one"
+                  }
+                ]
+              }
+            },
+            {
+              "statementType": "printStatement",
+              "statementId": "48a5b7b0-b002-4bdc-b2bd-57abe15f4b24",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "two"
+                  }
+                ]
+              }
+            },
+            {
+              "statementType": "printStatement",
+              "statementId": "52d9dbaf-7128-4738-9793-d0d8999e53e2",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "three"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "customFunctions": [],
+        "version": 1
+      },
+      "isCorrect": false
+    },
+    {
+      "name": "throws",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": [
+            {
+              "statementType": "printStatement",
+              "statementId": "7c37e66b-9e98-43d9-9fe4-b801b958ca28",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "one"
+                  }
+                ]
+              }
+            },
+            {
+              "statementType": "printStatement",
+              "statementId": "a234eb42-41be-4110-b04a-4d202f4ff7dc",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "two"
+                  }
+                ]
+              }
+            },
+            {
+              "statementType": "variableAssignmentStatement",
+              "statementId": "c8cac696-c9c7-4e16-b8bb-aa4ae25b5f37",
+              "name": "nope",
+              "value": {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "algebraic",
+                "compositionNode": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "9aa84fa0-1f7c-4278-bc73-22e641069879",
+                  "neoValueNumericNodeType": "constant",
+                  "value": 1,
+                  "hasPendingDot": false
+                }
+              }
+            }
+          ]
+        },
+        "customFunctions": [],
+        "version": 1
+      },
+      "isCorrect": false
+    }
+  ],
+  "storedResults": [
+    {
+      "evaluations": [
+        {
+          "evaluationType": "print",
+          "isCorrect": true,
+          "neoTechException": null,
+          "similarityThreshold": 0.9,
+          "printEvaluations": [
+            {
+              "$1": "one",
+              "$2": "one",
+              "$3": "correct",
+              "$4": 1.0
+            },
+            {
+              "$1": "two",
+              "$2": "two",
+              "$3": "correct",
+              "$4": 1.0
+            },
+            {
+              "$1": "Program execution finished successfully.",
+              "$2": "Program execution finished successfully.",
+              "$3": "correct",
+              "$4": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evaluations": [
+        {
+          "evaluationType": "print",
+          "isCorrect": false,
+          "neoTechException": null,
+          "similarityThreshold": 0.9,
+          "printEvaluations": [
+            {
+              "$1": "one",
+              "$2": "two",
+              "$3": "wrong",
+              "$4": 0.0
+            },
+            {
+              "$1": "two",
+              "$2": "one",
+              "$3": "wrong",
+              "$4": 0.0
+            },
+            {
+              "$1": "Program execution finished successfully.",
+              "$2": "Program execution finished successfully.",
+              "$3": "correct",
+              "$4": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evaluations": [
+        {
+          "evaluationType": "print",
+          "isCorrect": false,
+          "neoTechException": null,
+          "similarityThreshold": 0.9,
+          "printEvaluations": [
+            {
+              "$1": "one",
+              "$2": "one",
+              "$3": "correct",
+              "$4": 1.0
+            },
+            {
+              "$1": "two",
+              "$2": "Program execution finished successfully.",
+              "$3": "wrong",
+              "$4": 0.050000000000000044
+            },
+            {
+              "$1": "Program execution finished successfully.",
+              "$2": null,
+              "$3": "missing",
+              "$4": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evaluations": [
+        {
+          "evaluationType": "print",
+          "isCorrect": false,
+          "neoTechException": null,
+          "similarityThreshold": 0.9,
+          "printEvaluations": [
+            {
+              "$1": "one",
+              "$2": "one",
+              "$3": "correct",
+              "$4": 1.0
+            },
+            {
+              "$1": "two",
+              "$2": "two",
+              "$3": "correct",
+              "$4": 1.0
+            },
+            {
+              "$1": "Program execution finished successfully.",
+              "$2": "three",
+              "$3": "wrong",
+              "$4": 0.07499999999999996
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evaluations": [
+        {
+          "evaluationType": "print",
+          "isCorrect": false,
+          "neoTechException": {
+            "statement": {
+              "statementType": "variableAssignmentStatement",
+              "statementId": "c8cac696-c9c7-4e16-b8bb-aa4ae25b5f37",
+              "name": "nope",
+              "value": {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "algebraic",
+                "compositionNode": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "9aa84fa0-1f7c-4278-bc73-22e641069879",
+                  "neoValueNumericNodeType": "constant",
+                  "value": 1,
+                  "hasPendingDot": false
+                }
+              }
+            },
+            "title": "Variable Not Declared",
+            "message": "Variable 'nope' is not declared.",
+            "internalMessage": "",
+            "isGeneric": false
+          },
+          "similarityThreshold": 0.9,
+          "printEvaluations": []
+        }
+      ]
+    }
+  ]
+}

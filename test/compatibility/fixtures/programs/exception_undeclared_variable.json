@@ -1,0 +1,67 @@
+{
+  "description": "Assigning to an unknown variable.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "0a41a307-fbcd-46e1-9f07-2c3e6b43e13b",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "before"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "variableAssignmentStatement",
+          "statementId": "10e5f607-fbef-4ed0-9455-541b9d1d0d4e",
+          "name": "nope",
+          "value": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "algebraic",
+            "compositionNode": {
+              "neoValueNodeType": "algebraic",
+              "nodeKey": "d52f1625-742f-4a16-82ce-8af3decbb45e",
+              "neoValueNumericNodeType": "constant",
+              "value": 1,
+              "hasPendingDot": false
+            }
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "23ceedf3-843f-43b8-88c7-d845edd9b178",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "after"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "before"
+    ],
+    "exception": {
+      "title": "Variable Not Declared",
+      "statementId": "10e5f607-fbef-4ed0-9455-541b9d1d0d4e"
+    }
+  }
+}

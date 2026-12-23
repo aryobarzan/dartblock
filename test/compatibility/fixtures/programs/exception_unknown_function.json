@@ -1,0 +1,58 @@
+{
+  "description": "Calling a function which does not exist.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "d2b84923-4814-4ef0-aa65-4a6d0d604ab1",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "before"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "customFunctionCallStatement",
+          "statementId": "3cc421ef-7ab9-468f-a1af-76ccb997d633",
+          "isIsolated": true,
+          "customFunctionName": "nope",
+          "arguments": []
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "6eaad300-b4d1-45fc-b4c5-4549a535f697",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "after"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "before"
+    ],
+    "exception": {
+      "title": "Undefined Function",
+      "statementId": "3cc421ef-7ab9-468f-a1af-76ccb997d633"
+    }
+  }
+}

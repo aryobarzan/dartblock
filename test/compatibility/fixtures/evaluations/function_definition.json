@@ -1,0 +1,460 @@
+{
+  "description": "Function Definition schema.",
+  "writtenBy": "4.1.0",
+  "evaluator": {
+    "schemas": [
+      {
+        "schemaType": "functionDefinition",
+        "isEnabled": true,
+        "functionDefinitions": [
+          {
+            "name": "sum",
+            "returnType": "integerType",
+            "parameters": [
+              {
+                "name": "a",
+                "dataType": "integerType"
+              },
+              {
+                "name": "b",
+                "dataType": "integerType"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "solution": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": []
+    },
+    "customFunctions": [
+      {
+        "name": "sum",
+        "returnType": "integerType",
+        "parameters": [
+          {
+            "name": "a",
+            "dataType": "integerType"
+          },
+          {
+            "name": "b",
+            "dataType": "integerType"
+          }
+        ],
+        "statements": [
+          {
+            "statementType": "returnStatement",
+            "statementId": "6fc5dac8-d8e6-4427-9c89-da6f13323179",
+            "dataType": "integerType",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "ccc7d73e-90d5-43e3-b260-dd0ca5a25f00",
+                "neoValueNumericNodeType": "algebraicOperator",
+                "leftChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "d6932b0f-fb53-4aaa-91e0-fff7efa05503",
+                  "neoValueNumericNodeType": "dynamic",
+                  "value": {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "a"
+                  }
+                },
+                "rightChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "71c7daf9-99d5-44b0-adf8-51ed04f2acf3",
+                  "neoValueNumericNodeType": "dynamic",
+                  "value": {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "b"
+                  }
+                },
+                "operator": "add"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "version": 1
+  },
+  "answers": [
+    {
+      "name": "same definition, other body",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": []
+        },
+        "customFunctions": [
+          {
+            "name": "sum",
+            "returnType": "integerType",
+            "parameters": [
+              {
+                "name": "a",
+                "dataType": "integerType"
+              },
+              {
+                "name": "b",
+                "dataType": "integerType"
+              }
+            ],
+            "statements": []
+          }
+        ],
+        "version": 1
+      },
+      "isCorrect": true
+    },
+    {
+      "name": "missing function",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": []
+        },
+        "customFunctions": [],
+        "version": 1
+      },
+      "isCorrect": false
+    },
+    {
+      "name": "wrong return type",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": []
+        },
+        "customFunctions": [
+          {
+            "name": "sum",
+            "returnType": "doubleType",
+            "parameters": [
+              {
+                "name": "a",
+                "dataType": "integerType"
+              },
+              {
+                "name": "b",
+                "dataType": "integerType"
+              }
+            ],
+            "statements": []
+          }
+        ],
+        "version": 1
+      },
+      "isCorrect": false
+    },
+    {
+      "name": "extra parameter",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": []
+        },
+        "customFunctions": [
+          {
+            "name": "sum",
+            "returnType": "integerType",
+            "parameters": [
+              {
+                "name": "a",
+                "dataType": "integerType"
+              },
+              {
+                "name": "b",
+                "dataType": "integerType"
+              },
+              {
+                "name": "c",
+                "dataType": "integerType"
+              }
+            ],
+            "statements": []
+          }
+        ],
+        "version": 1
+      },
+      "isCorrect": false
+    },
+    {
+      "name": "no parameters",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": []
+        },
+        "customFunctions": [
+          {
+            "name": "sum",
+            "returnType": "integerType",
+            "parameters": [],
+            "statements": []
+          }
+        ],
+        "version": 1
+      },
+      "isCorrect": false,
+      "currently": true
+    },
+    {
+      "name": "wrong parameter types",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": []
+        },
+        "customFunctions": [
+          {
+            "name": "sum",
+            "returnType": "integerType",
+            "parameters": [
+              {
+                "name": "a",
+                "dataType": "stringType"
+              },
+              {
+                "name": "b",
+                "dataType": "booleanType"
+              }
+            ],
+            "statements": []
+          }
+        ],
+        "version": 1
+      },
+      "isCorrect": false,
+      "currently": true
+    }
+  ],
+  "storedResults": [
+    {
+      "evaluations": [
+        {
+          "evaluationType": "functionDefinition",
+          "isCorrect": true,
+          "neoTechException": null,
+          "correctFunctionDefinitions": [
+            {
+              "name": "sum",
+              "returnType": "integerType",
+              "parameters": [
+                {
+                  "name": "a",
+                  "dataType": "integerType"
+                },
+                {
+                  "name": "b",
+                  "dataType": "integerType"
+                }
+              ]
+            }
+          ],
+          "missingFunctionDefinitions": [],
+          "wrongFunctionDefinitions": []
+        }
+      ]
+    },
+    {
+      "evaluations": [
+        {
+          "evaluationType": "functionDefinition",
+          "isCorrect": false,
+          "neoTechException": null,
+          "correctFunctionDefinitions": [],
+          "missingFunctionDefinitions": [
+            {
+              "name": "sum",
+              "returnType": "integerType",
+              "parameters": [
+                {
+                  "name": "a",
+                  "dataType": "integerType"
+                },
+                {
+                  "name": "b",
+                  "dataType": "integerType"
+                }
+              ]
+            }
+          ],
+          "wrongFunctionDefinitions": []
+        }
+      ]
+    },
+    {
+      "evaluations": [
+        {
+          "evaluationType": "functionDefinition",
+          "isCorrect": false,
+          "neoTechException": null,
+          "correctFunctionDefinitions": [],
+          "missingFunctionDefinitions": [],
+          "wrongFunctionDefinitions": [
+            {
+              "$1": {
+                "name": "sum",
+                "returnType": "integerType",
+                "parameters": [
+                  {
+                    "name": "a",
+                    "dataType": "integerType"
+                  },
+                  {
+                    "name": "b",
+                    "dataType": "integerType"
+                  }
+                ]
+              },
+              "$2": {
+                "name": "sum",
+                "returnType": "doubleType",
+                "parameters": [
+                  {
+                    "name": "a",
+                    "dataType": "integerType"
+                  },
+                  {
+                    "name": "b",
+                    "dataType": "integerType"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evaluations": [
+        {
+          "evaluationType": "functionDefinition",
+          "isCorrect": false,
+          "neoTechException": null,
+          "correctFunctionDefinitions": [],
+          "missingFunctionDefinitions": [],
+          "wrongFunctionDefinitions": [
+            {
+              "$1": {
+                "name": "sum",
+                "returnType": "integerType",
+                "parameters": [
+                  {
+                    "name": "a",
+                    "dataType": "integerType"
+                  },
+                  {
+                    "name": "b",
+                    "dataType": "integerType"
+                  }
+                ]
+              },
+              "$2": {
+                "name": "sum",
+                "returnType": "integerType",
+                "parameters": [
+                  {
+                    "name": "a",
+                    "dataType": "integerType"
+                  },
+                  {
+                    "name": "b",
+                    "dataType": "integerType"
+                  },
+                  {
+                    "name": "c",
+                    "dataType": "integerType"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evaluations": [
+        {
+          "evaluationType": "functionDefinition",
+          "isCorrect": true,
+          "neoTechException": null,
+          "correctFunctionDefinitions": [
+            {
+              "name": "sum",
+              "returnType": "integerType",
+              "parameters": [
+                {
+                  "name": "a",
+                  "dataType": "integerType"
+                },
+                {
+                  "name": "b",
+                  "dataType": "integerType"
+                }
+              ]
+            }
+          ],
+          "missingFunctionDefinitions": [],
+          "wrongFunctionDefinitions": []
+        }
+      ]
+    },
+    {
+      "evaluations": [
+        {
+          "evaluationType": "functionDefinition",
+          "isCorrect": true,
+          "neoTechException": null,
+          "correctFunctionDefinitions": [
+            {
+              "name": "sum",
+              "returnType": "integerType",
+              "parameters": [
+                {
+                  "name": "a",
+                  "dataType": "integerType"
+                },
+                {
+                  "name": "b",
+                  "dataType": "integerType"
+                }
+              ]
+            }
+          ],
+          "missingFunctionDefinitions": [],
+          "wrongFunctionDefinitions": []
+        }
+      ]
+    }
+  ]
+}

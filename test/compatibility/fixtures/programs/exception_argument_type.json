@@ -1,0 +1,80 @@
+{
+  "description": "Calling a function with the wrong type.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "7ccb903a-ccee-4d5a-9e1a-21f22f4bc5c0",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "before"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "customFunctionCallStatement",
+          "statementId": "ea65f3f4-7058-48fe-addd-c6a8972ad7cc",
+          "isIsolated": true,
+          "customFunctionName": "f",
+          "arguments": [
+            {
+              "neoValueType": "concatenationValue",
+              "values": [
+                {
+                  "neoValueType": "stringValue",
+                  "value": "x"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "98b531b9-bc33-4aaf-bda5-0fec62127e58",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "after"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [
+      {
+        "name": "f",
+        "returnType": null,
+        "parameters": [
+          {
+            "name": "a",
+            "dataType": "integerType"
+          }
+        ],
+        "statements": []
+      }
+    ],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "before"
+    ],
+    "exception": {
+      "title": "Function Wrong Argument Type",
+      "statementId": "ea65f3f4-7058-48fe-addd-c6a8972ad7cc"
+    }
+  }
+}

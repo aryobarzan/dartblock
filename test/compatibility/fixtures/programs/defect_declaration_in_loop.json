@@ -1,0 +1,170 @@
+{
+  "description": "Each pass of a loop has its own scope.",
+  "writtenBy": "4.1.0",
+  "program": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "forLoopStatement",
+          "statementId": "6d62766e-c6c4-4e24-9adf-a09a315a0e42",
+          "isIsolated": false,
+          "initStatement": {
+            "statementType": "variableDeclarationStatement",
+            "statementId": "4f81ac83-1d54-4929-b6a4-e1618efd7933",
+            "name": "i",
+            "dataType": "integerType",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "bc6330ed-0795-4891-a283-d43c3cce5400",
+                "neoValueNumericNodeType": "constant",
+                "value": 0,
+                "hasPendingDot": false
+              }
+            }
+          },
+          "condition": {
+            "neoValueType": "expressionValue",
+            "expressionValueType": "boolean",
+            "compositionNode": {
+              "neoValueNodeType": "boolean",
+              "nodeKey": "f0cca6b5-b2df-49c1-ae57-15c914c67b49",
+              "neoValueLogicalNodeType": "numericComparisonOperator",
+              "leftChild": {
+                "neoValueNodeType": "boolean",
+                "nodeKey": "95f4e66f-f1dc-4e23-8924-65693788c24c",
+                "neoValueLogicalNodeType": "generic",
+                "neoValueLogicalGenericNodeType": "number",
+                "value": {
+                  "neoValueType": "expressionValue",
+                  "expressionValueType": "algebraic",
+                  "compositionNode": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "652bd4e1-402a-4011-8996-54fcac8138b2",
+                    "neoValueNumericNodeType": "dynamic",
+                    "value": {
+                      "neoValueType": "dynamicValue",
+                      "dynamicValueType": "variable",
+                      "name": "i"
+                    }
+                  }
+                }
+              },
+              "rightChild": {
+                "neoValueNodeType": "boolean",
+                "nodeKey": "58b77869-9e24-49ee-8367-f84cfcf6df9e",
+                "neoValueLogicalNodeType": "generic",
+                "neoValueLogicalGenericNodeType": "number",
+                "value": {
+                  "neoValueType": "expressionValue",
+                  "expressionValueType": "algebraic",
+                  "compositionNode": {
+                    "neoValueNodeType": "algebraic",
+                    "nodeKey": "27686cc7-be22-4961-8c0d-99d6ac99a2f5",
+                    "neoValueNumericNodeType": "constant",
+                    "value": 3,
+                    "hasPendingDot": false
+                  }
+                }
+              },
+              "operator": "less"
+            }
+          },
+          "postStatement": {
+            "statementType": "variableAssignmentStatement",
+            "statementId": "a920d802-cee7-412a-9bbd-f74a4392e2d1",
+            "name": "i",
+            "value": {
+              "neoValueType": "expressionValue",
+              "expressionValueType": "algebraic",
+              "compositionNode": {
+                "neoValueNodeType": "algebraic",
+                "nodeKey": "cc293e76-b0dc-4fd8-86b1-0ad4d594c8a4",
+                "neoValueNumericNodeType": "algebraicOperator",
+                "leftChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "e964b0fa-a1dd-4939-8b54-17741da71a0b",
+                  "neoValueNumericNodeType": "dynamic",
+                  "value": {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "i"
+                  }
+                },
+                "rightChild": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "df6be836-5539-4062-a359-f5301a1f9214",
+                  "neoValueNumericNodeType": "constant",
+                  "value": 1,
+                  "hasPendingDot": false
+                },
+                "operator": "add"
+              }
+            }
+          },
+          "bodyStatements": [
+            {
+              "statementType": "variableDeclarationStatement",
+              "statementId": "a96eb5e9-5d46-4967-8c1d-eabee93b9438",
+              "name": "x",
+              "dataType": "integerType",
+              "value": {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "algebraic",
+                "compositionNode": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "4e30ea00-ddb3-43de-b49b-ae6920661bb1",
+                  "neoValueNumericNodeType": "dynamic",
+                  "value": {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "i"
+                  }
+                }
+              }
+            },
+            {
+              "statementType": "printStatement",
+              "statementId": "87b5ad18-b832-496d-8998-1f1732ace585",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "dynamicValue",
+                    "dynamicValueType": "variable",
+                    "name": "x"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "expected": {
+    "console": [
+      "0",
+      "1",
+      "2"
+    ],
+    "exception": null
+  },
+  "currently": {
+    "console": [
+      "0"
+    ],
+    "exception": {
+      "title": "Variable Already Declared",
+      "statementId": "a96eb5e9-5d46-4967-8c1d-eabee93b9438"
+    }
+  }
+}

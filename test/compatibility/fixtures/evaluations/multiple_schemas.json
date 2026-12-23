@@ -1,0 +1,240 @@
+{
+  "description": "All schemas have to pass.",
+  "writtenBy": "4.1.0",
+  "evaluator": {
+    "schemas": [
+      {
+        "schemaType": "variableCount",
+        "isEnabled": true,
+        "ignoreVariablesStartingWithUnderscore": false
+      },
+      {
+        "schemaType": "print",
+        "isEnabled": true,
+        "similarityThreshold": 1.0
+      }
+    ]
+  },
+  "solution": {
+    "mainLanguage": "java",
+    "mainFunction": {
+      "name": "main",
+      "returnType": null,
+      "parameters": [],
+      "statements": [
+        {
+          "statementType": "printStatement",
+          "statementId": "8a7db667-227c-4fd8-aa85-125edaa34138",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "one"
+              }
+            ]
+          }
+        },
+        {
+          "statementType": "printStatement",
+          "statementId": "9e9bb6c5-c8da-480d-9f13-8e3b7df21024",
+          "value": {
+            "neoValueType": "concatenationValue",
+            "values": [
+              {
+                "neoValueType": "stringValue",
+                "value": "two"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "customFunctions": [],
+    "version": 1
+  },
+  "answers": [
+    {
+      "name": "identical",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": [
+            {
+              "statementType": "printStatement",
+              "statementId": "007d999b-fc14-4e2f-8d3e-6d8096ee10fc",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "one"
+                  }
+                ]
+              }
+            },
+            {
+              "statementType": "printStatement",
+              "statementId": "2eba1823-13a4-4bba-ae17-259587ab1683",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "two"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "customFunctions": [],
+        "version": 1
+      },
+      "isCorrect": true
+    },
+    {
+      "name": "one of two",
+      "program": {
+        "mainLanguage": "java",
+        "mainFunction": {
+          "name": "main",
+          "returnType": null,
+          "parameters": [],
+          "statements": [
+            {
+              "statementType": "variableDeclarationStatement",
+              "statementId": "0899cf5b-edca-4e41-9470-a4f985d90b43",
+              "name": "x",
+              "dataType": "integerType",
+              "value": {
+                "neoValueType": "expressionValue",
+                "expressionValueType": "algebraic",
+                "compositionNode": {
+                  "neoValueNodeType": "algebraic",
+                  "nodeKey": "029b1d17-be6b-4faf-94da-484e95089370",
+                  "neoValueNumericNodeType": "constant",
+                  "value": 1,
+                  "hasPendingDot": false
+                }
+              }
+            },
+            {
+              "statementType": "printStatement",
+              "statementId": "ccd9d9e4-46e9-44cc-bd1f-5eb1af30ac40",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "one"
+                  }
+                ]
+              }
+            },
+            {
+              "statementType": "printStatement",
+              "statementId": "95823f93-d03c-420c-a491-0c4bc9b7ea48",
+              "value": {
+                "neoValueType": "concatenationValue",
+                "values": [
+                  {
+                    "neoValueType": "stringValue",
+                    "value": "two"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "customFunctions": [],
+        "version": 1
+      },
+      "isCorrect": false
+    }
+  ],
+  "storedResults": [
+    {
+      "evaluations": [
+        {
+          "evaluationType": "variableCount",
+          "isCorrect": true,
+          "neoTechException": null,
+          "solutionVariableDefinitions": [],
+          "answerVariableDefinitions": []
+        },
+        {
+          "evaluationType": "print",
+          "isCorrect": true,
+          "neoTechException": null,
+          "similarityThreshold": 1.0,
+          "printEvaluations": [
+            {
+              "$1": "one",
+              "$2": "one",
+              "$3": "correct",
+              "$4": 1.0
+            },
+            {
+              "$1": "two",
+              "$2": "two",
+              "$3": "correct",
+              "$4": 1.0
+            },
+            {
+              "$1": "Program execution finished successfully.",
+              "$2": "Program execution finished successfully.",
+              "$3": "correct",
+              "$4": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evaluations": [
+        {
+          "evaluationType": "variableCount",
+          "isCorrect": false,
+          "neoTechException": null,
+          "solutionVariableDefinitions": [],
+          "answerVariableDefinitions": [
+            {
+              "name": "x",
+              "dataType": "integerType"
+            }
+          ]
+        },
+        {
+          "evaluationType": "print",
+          "isCorrect": true,
+          "neoTechException": null,
+          "similarityThreshold": 1.0,
+          "printEvaluations": [
+            {
+              "$1": "one",
+              "$2": "one",
+              "$3": "correct",
+              "$4": 1.0
+            },
+            {
+              "$1": "two",
+              "$2": "two",
+              "$3": "correct",
+              "$4": 1.0
+            },
+            {
+              "$1": "Program execution finished successfully.",
+              "$2": "Program execution finished successfully.",
+              "$3": "correct",
+              "$4": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

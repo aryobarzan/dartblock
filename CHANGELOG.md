@@ -1,3 +1,5 @@
+## 5.0.0
+
 ## 4.1.0
 
 - **BREAKING:** Moved all implementation files into `lib/src/`. Only `package:dartblock_code/dartblock_code.dart` is now public API.
