@@ -221,8 +221,7 @@
         ],
         "version": 1
       },
-      "isCorrect": false,
-      "currently": true
+      "isCorrect": false
     },
     {
       "name": "wrong parameter types",
@@ -253,8 +252,7 @@
         ],
         "version": 1
       },
-      "isCorrect": false,
-      "currently": true
+      "isCorrect": false
     }
   ],
   "storedResults": [

@@ -16,6 +16,8 @@ part 'evaluator.g.dart';
 double _similarity(String a, String b) {
   a = a.toUpperCase();
   b = b.toUpperCase();
+  // Avoid dividing by 0 if both are empty.
+  if (a == b) return 1;
 
   return (1 - _damerau(a, b) / (max(a.length, b.length)));
 }
@@ -83,6 +85,7 @@ int _damerau(String s1, String s2) {
 
 @JsonSerializable(explicitToJson: true)
 class DartBlockEvaluator {
+  /// Only the enabled schemas are evaluated.
   List<DartBlockEvaluationSchema> schemas;
   DartBlockEvaluator(this.schemas);
 
@@ -91,7 +94,7 @@ class DartBlockEvaluator {
     DartBlockProgram inputProgram,
   ) async {
     final List<DartBlockEvaluation> schemaEvaluations = [];
-    for (final schema in schemas) {
+    for (final schema in schemas.where((schema) => schema.isEnabled)) {
       final schemaEvaluation = await schema.evaluate(
         sampleSolution,
         inputProgram,
@@ -513,22 +516,24 @@ class DartBlockVariableCountEvaluationSchema extends DartBlockEvaluationSchema {
     DartBlockProgram solutionCore,
     DartBlockProgram answerCore,
   ) async {
-    var solutionVariableDefinitions = solutionCore
-        .buildTree()
-        .findAllVariableDefinitions();
-    if (ignoreVariablesStartingWithUnderscore) {
-      solutionVariableDefinitions
-          .where((element) => !element.name.startsWith('_'))
-          .toList();
-    }
-    final answerVariableDefinitions = answerCore
-        .buildTree()
-        .findAllVariableDefinitions();
-
     return DartBlockVariableCountEvaluation.init(
-      solutionVariableDefinitions,
-      answerVariableDefinitions,
+      _countedVariableDefinitions(solutionCore),
+      _countedVariableDefinitions(answerCore),
     );
+  }
+
+  List<DartBlockVariableDefinition> _countedVariableDefinitions(
+    DartBlockProgram program,
+  ) {
+    return program
+        .buildTree()
+        .findAllVariableDefinitions()
+        .where(
+          (element) =>
+              !ignoreVariablesStartingWithUnderscore ||
+              !element.name.startsWith('_'),
+        )
+        .toList();
   }
 
   @override
@@ -651,10 +656,11 @@ class DartBlockEnvironmentEvaluationSchema extends DartBlockEvaluationSchema {
   @override
   Future<String?> isSchemaValid(DartBlockProgram neoTechCore) async {
     final solutionExecutor = DartBlockExecutor(neoTechCore);
-    try {
-      await solutionExecutor.execute();
-    } on Exception catch (ex) {
-      return "The sample program is invalid: ${ex.toString()}";
+    // execute() does not throw the program's exception, but keeps track of it.
+    await solutionExecutor.execute();
+    final exception = solutionExecutor.thrownException;
+    if (exception != null) {
+      return "The sample program is invalid: ${exception.toString()}";
     }
     return null;
   }
@@ -747,10 +753,11 @@ class DartBlockPrintEvaluationSchema extends DartBlockEvaluationSchema {
   @override
   Future<String?> isSchemaValid(DartBlockProgram neoTechCore) async {
     final solutionExecutor = DartBlockExecutor(neoTechCore);
-    try {
-      await solutionExecutor.execute();
-    } on Exception catch (ex) {
-      return "The sample program is invalid: ${ex.toString()}";
+    // execute() does not throw the program's exception, but keeps track of it.
+    await solutionExecutor.execute();
+    final exception = solutionExecutor.thrownException;
+    if (exception != null) {
+      return "The sample program is invalid: ${exception.toString()}";
     }
     return null;
   }

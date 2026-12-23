@@ -1604,6 +1604,10 @@ class FunctionCallStatement
     final argValues = preExecutionResult.parameterDeclarations
         .map((decl) => arbiter.getVariableValue(decl.name)!)
         .toList();
+    if (preExecutionResult.dartBlockFunction is DartBlockNativeFunction) {
+      // The parameters of a native function are not variables of the program.
+      arbiter.clearCurrentScope();
+    }
     // Actual execution logic of the function
     returnValue = preExecutionResult.dartBlockFunction.execute(
       arbiter,

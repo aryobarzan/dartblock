@@ -1,5 +1,18 @@
 ## 5.0.0
 
+- Fixed: programs containing a comparison of two strings, or a number compared using `==` or `!=` with something else than a number, could be saved but not loaded again. Programs which were already saved can now be loaded.
+- Fixed several evaluation schemas. **Existing answers may be graded differently than before:**
+  - Environment: the variables were not compared (except on web), so any answer which did not throw an exception was correct.
+    - The parameters of native functions, e.g., `max`, are no longer treated as variables of the program.
+    - If the same variable name is used in multiple functions, the variable in `main` is the one compared.
+    - `5` and `5.0` are considered equal for a `double` variable.
+  - Function Definition: missing parameters and wrong parameter types were not detected. The order of the parameters is still ignored.
+  - Variable Count: the option to ignore variables starting with an underscore had no effect.
+  - Print: a blank line was always wrong, and the result could not be stored as JSON.
+  - Disabled schemas are no longer evaluated.
+- Fixed: `isSchemaValid` of the Environment and Print schemas did not detect a sample solution which throws an exception.
+- `DartBlockExecutor.environment` now contains the variables of the executed program on all platforms, not only on web.
+
 ## 4.1.0
 
 - **BREAKING:** Moved all implementation files into `lib/src/`. Only `package:dartblock_code/dartblock_code.dart` is now public API.

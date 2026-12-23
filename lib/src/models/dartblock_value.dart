@@ -1521,7 +1521,7 @@ sealed class DartBlockValueTreeBooleanNode
       case DartBlockValueTreeBooleanNodeType.dynamic:
         return DartBlockValueTreeBooleanDynamicNode.fromJson(json);
       case DartBlockValueTreeBooleanNodeType.generic:
-        return DartBlockValueTreeBooleanDynamicNode.fromJson(json);
+        return DartBlockValueTreeBooleanGenericNode.fromJson(json);
       case DartBlockValueTreeBooleanNodeType.booleanOperator:
         return DartBlockValueTreeBooleanOperatorNode.fromJson(json);
       case DartBlockValueTreeBooleanNodeType.equalityOperator:

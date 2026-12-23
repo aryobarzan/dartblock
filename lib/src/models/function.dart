@@ -284,13 +284,17 @@ class FunctionDefinition {
   @override
   int get hashCode => name.hashCode;
 
+  /// The order of the parameters is not taken into account.
   @override
   bool operator ==(Object other) {
     return other is FunctionDefinition &&
         name == other.name &&
         returnType == other.returnType &&
-        parameters.toSet().intersection(other.parameters.toSet()).length ==
-            parameters.length;
+        const UnorderedIterableEquality<(String, DartBlockDataType)>().equals(
+          parameters.map((e) => (e.name, e.dataType)),
+          // [DartBlockVariableDefinition]'s own equality ignores the data type.
+          other.parameters.map((e) => (e.name, e.dataType)),
+        );
   }
 
   @override

@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:dartblock_code/dartblock_code.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -89,30 +87,5 @@ void main() {
     final before = program.toScript();
     program.shuffle();
     return program.toScript() == before;
-  });
-
-  test('a Print result with a blank line can be stored as JSON', () async {
-    final program = DartBlockProgram.init([
-      print([DartBlockStringValue.init('')]),
-    ], []);
-    final result = await DartBlockEvaluator([
-      DartBlockPrintEvaluationSchema(true, 0.9),
-    ]).evaluate(program, program.copy());
-
-    String save() {
-      try {
-        jsonEncode(result.toJson());
-        return 'saved';
-      } on JsonUnsupportedObjectError {
-        return 'cannot be saved';
-      }
-    }
-
-    expectBehaviour(
-      save(),
-      expected: 'saved',
-      isDefect: true,
-      currently: 'cannot be saved',
-    );
   });
 }

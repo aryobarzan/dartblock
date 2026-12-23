@@ -40,10 +40,22 @@ class DartBlockEnvironment {
   ///
   /// This keeps the JSON acyclic and prevents stack overflows while preserving
   /// parent pointers after deserialization.
+  ///
+  /// The variables are read by hand, as [_memory] and [_memoryTypes] are private.
   factory DartBlockEnvironment.fromJson(Map<String, dynamic> json) =>
       // Use generated deserializer then re-establish parent links for children
       (() {
         final env = _$DartBlockEnvironmentFromJson(json);
+        final memoryTypes = json['memoryTypes'] as Map<String, dynamic>? ?? {};
+        for (final MapEntry(:key, :value) in memoryTypes.entries) {
+          env._memoryTypes[key] = DartBlockDataType.values.byName(value);
+        }
+        final memory = json['memory'] as Map<String, dynamic>? ?? {};
+        for (final MapEntry(:key, :value) in memory.entries) {
+          env._memory[key] = value != null
+              ? DartBlockValue.fromJson(value as Map<String, dynamic>)
+              : null;
+        }
         env._rebuildParentReferences();
         return env;
       })();
@@ -54,7 +66,11 @@ class DartBlockEnvironment {
   /// Parent links are restored after `fromJson` runs `_rebuildParentReferences()`.
   ///
   /// See: `@JsonKey(includeFromJson: false, includeToJson: false)` on `parent` (including its getter) and `DartBlockEnvironment.fromJson`.
-  Map<String, dynamic> toJson() => _$DartBlockEnvironmentToJson(this);
+  Map<String, dynamic> toJson() => {
+    ..._$DartBlockEnvironmentToJson(this),
+    'memoryTypes': _memoryTypes.map((key, type) => MapEntry(key, type.name)),
+    'memory': _memory.map((key, value) => MapEntry(key, value?.toJson())),
+  };
 
   void addChild(DartBlockEnvironment child) {
     child.setParent(this);
@@ -216,18 +232,40 @@ class DartBlockEnvironment {
     }
   }
 
+  /// Get the values of all variables in this Environment and its children.
+  ///
+  /// If multiple scopes contain a variable with the same name:
+  /// - A scope's own variable takes precedence over the ones nested in it.
+  /// - Main's variables take precedence over the ones of other functions.
+  /// - Otherwise, the most recent scope takes precedence.
   Map<DartBlockVariableDefinition, String?> getAllValues(
     DartBlockArbiter arbiter,
   ) {
-    Map<DartBlockVariableDefinition, String?> memory = {};
-    for (final entry in _memoryTypes.entries) {
-      final value = _memory.containsKey(entry.key)
-          ? _memory[entry.key]?.getValue(arbiter)?.toString()
-          : null;
-      memory[DartBlockVariableDefinition(entry.key, entry.value)] = value;
+    final Map<DartBlockVariableDefinition, String?> memory = {};
+    void add(DartBlockVariableDefinition definition, String? value) {
+      // [DartBlockVariableDefinition]'s equality ignores the data type, so an
+      // existing key has to be removed for its data type to be replaced.
+      memory.remove(definition);
+      memory[definition] = value;
     }
-    for (var child in children) {
-      memory.addAll(child.getAllValues(arbiter));
+
+    // The children of the root are the called functions, starting with main.
+    final orderedChildren = _parent == null && children.isNotEmpty
+        ? [...children.skip(1), children.first]
+        : children;
+    for (final child in orderedChildren) {
+      child.getAllValues(arbiter).forEach(add);
+    }
+    for (final MapEntry(key: name, value: dataType) in _memoryTypes.entries) {
+      final value = _memory[name]?.getValue(arbiter);
+      add(
+        DartBlockVariableDefinition(name, dataType),
+        // A double variable may contain an int: do not tell 5 and 5.0 apart.
+        (dataType == DartBlockDataType.doubleType && value is int
+                ? value.toDouble()
+                : value)
+            ?.toString(),
+      );
     }
 
     return memory;
@@ -239,6 +277,7 @@ class DartBlockEnvironment {
 
   void clearMemory() {
     _memory.clear();
+    _memoryTypes.clear();
   }
 
   void copyFrom(DartBlockEnvironment environment) {

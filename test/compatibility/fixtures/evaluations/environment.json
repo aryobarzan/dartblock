@@ -253,8 +253,7 @@
         "customFunctions": [],
         "version": 1
       },
-      "isCorrect": false,
-      "currently": true
+      "isCorrect": false
     },
     {
       "name": "wrong value",
@@ -304,8 +303,7 @@
         "customFunctions": [],
         "version": 1
       },
-      "isCorrect": false,
-      "currently": true
+      "isCorrect": false
     },
     {
       "name": "wrong type",
@@ -355,8 +353,7 @@
         "customFunctions": [],
         "version": 1
       },
-      "isCorrect": false,
-      "currently": true
+      "isCorrect": false
     }
   ],
   "storedResults": [
