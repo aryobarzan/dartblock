@@ -8,28 +8,28 @@ import 'support/keypad_harness.dart';
 /// names of the keys in `support/keypad_harness.dart`.
 void main() {
   group('typing numbers', () {
-    testKeys(
-      NumberKeypad.new,
-      {
-        '1 2 3 4 5 6 7 8 9 0': '1234567890',
-        '0 0 7': '7',
-        '1 .': '1.',
-        '1 . 0': '1.0',
-        '1 . 2 5': '1.25',
-        '. 5': '0.5',
-        '1 . 5 .': '1.5',
-        // Digits which no longer fit into an integer are ignored.
-        '9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9': '999999999999999999',
-        '1 . 0 0 5': '1.005',
-        '1 . 0 .': '1.0',
-        '1 . 0 . 5': '1.05',
-      },
-      currently: {
-        '1 . 0 0 5': '1.05.',
-        '1 . 0 .': '1.0.',
-        '1 . 0 . 5': '1.05.',
-      },
-    );
+    testKeys(NumberKeypad.new, {
+      '1 2 3 4 5 6 7 8 9 0': '1234567890',
+      '0 0 7': '7',
+      '1 .': '1.',
+      '1 . 0': '1.0',
+      '1 . 2 5': '1.25',
+      '. 5': '0.5',
+      '1 . 5 .': '1.5',
+      // Digits which no longer fit into an integer are ignored.
+      '9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9': '999999999999999999',
+      '1 . 0 0 5': '1.005',
+      '1 . 0 .': '1.0',
+      '. 0 0 1': '0.001',
+      '1 . 0 5 0 5': '1.0505',
+      '1 . 0 0 5 del del del': '1.',
+      '1 . 0 0 undo 5': '1.05',
+      '1 . 0 0 +/- 5': '(_ - 1.005)',
+      '2 * 1 . 0 0 5': '(2 * 1.005) @0',
+      // Digits which exceed the precision of a double are ignored.
+      '1 . 1 2 3 4 5 6 7 8 9 1 2 3 4 5 6 7 8 9': '1.1234567891234568',
+      '1 . 0 . 5': '1.05',
+    });
   });
 
   group('operators', () {
@@ -49,23 +49,21 @@ void main() {
   });
 
   group('negation', () {
-    testKeys(
-      NumberKeypad.new,
-      {
-        '+/-': '(_ - _)',
-        '+/- 5': '(_ - 5)',
-        '5 +/-': '(_ - 5)',
-        '5 +/- +/-': '5',
-        '5 +/- 3': '(_ - 53)',
-        'var:x +/-': '(_ - x)',
-        '1 + +/- 2': '(1 - 2) @0',
-        '1 + 2 tap:2 +/-': '(1 + (_ - 2)) @2',
-        // Like the minus key, it continues a finished operation. The next digit
-        // must not end up in that operation though.
-        '1 + 2 +/- 3': '((1 + 2) - 3) @0',
-      },
-      currently: {'1 + 2 +/- 3': '((1 + 23) - _) @1'},
-    );
+    testKeys(NumberKeypad.new, {
+      '+/-': '(_ - _)',
+      '+/- 5': '(_ - 5)',
+      '5 +/-': '(_ - 5)',
+      '5 +/- +/-': '5',
+      '5 +/- 3': '(_ - 53)',
+      'var:x +/-': '(_ - x)',
+      '1 + +/- 2': '(1 - 2) @0',
+      '1 + 2 tap:2 +/-': '(1 + (_ - 2)) @2',
+      // Like the minus key, it continues a finished operation. The next digit
+      // must not end up in that operation though.
+      '1 + 2 +/- 3': '((1 + 2) - 3) @0',
+      '1 + 2 outside +/- 3': '((1 + 2) - 3)',
+      '1 + 2 * 3 +/- 4': '(((1 + 2) * 3) - 4) @0',
+    });
   });
 
   group('variables and functions', () {
@@ -172,9 +170,7 @@ void main() {
       final keypad = NumberKeypad(tester);
       await keypad.show();
       await keypad.press('1 2 undo 3');
-      // Known defect: it should be disabled, as it now replaces 13 by 12.
-      expect(keypad.isEnabled('Redo'), isTrue, reason: _fixed);
-      expect(await keypad.press('redo'), '12', reason: _fixed);
+      expect(keypad.isEnabled('Redo'), isFalse);
     });
   });
 
@@ -203,10 +199,16 @@ void main() {
     expect(await keypad.press('undo undo undo undo undo'), before);
   });
 
+  testWidgets('shows the zeros typed after the decimal point', (tester) async {
+    final keypad = NumberKeypad(tester);
+    await keypad.show();
+    await keypad.press('1 . 0 0');
+    expect(find.text('1.00'), findsOneWidget);
+    expect(keypad.state, '1.0');
+  });
+
   group('recordings', () => testRecordings(NumberKeypad.new, 'number.json'));
 }
 
 /// The position of `(((+d) / 7) * ((20.75 % a) * (a % a)))`.
 const _storedNumber = 4;
-
-const _fixed = 'If this defect is fixed, correct this test.';

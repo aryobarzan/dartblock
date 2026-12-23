@@ -34,35 +34,39 @@ void main() {
   });
 
   group('numbers', () {
-    testKeys(
-      BooleanKeypad.new,
-      {
-        '#1 #2': '#12',
-        '#1 #+ #2 #* #3': '#((1 + 2) * 3)',
-        '#1 #. #5': '#1.5',
-        '#5 #+/-': '#(_ - 5)',
-        '#1 > #2': '[#1 > #2] @0',
-        '#1 >= #2': '[#1 >= #2] @0',
-        '#1 < #2 #3': '[#1 < #23] @0',
-        '#1 <= #2 #+ #3': '[#1 <= #(2 + 3)] @0',
-        // Between numbers, == can be changed to any other comparison.
-        '#1 == #2': '[#1 == #2] @0',
-        '#1 != #2': '[#1 != #2] @0',
-        '#1 > < #2': '[#1 < #2] @0',
-        '#1 #C': 'null',
-        '#1 > #2 #C': '[#1 > _] @0',
-        '#1 > #2 #C #3': '[#1 > #3] @0',
-        '#1 > #2 && #3 < #4': '([#1 > #2] && [#3 < #4]) @4',
-        '#1 > #2 == true': '([#1 > #2] == true) @0',
-        'true && #1 == #2 || var:b': '(true && ([#1 == #2] || b)) @2',
-        // Starting with the operator.
-        '> #1': '[#1 > _] @0',
-        '== #1': '(#1 == _) @0',
-        '> #1 #2': '[#12 > _] @0',
-        '== #1 #2': '(#12 == _) @0',
-      },
-      currently: {'> #1 #2': '[#12 > #12] @0', '== #1 #2': '(#12 == #12) @0'},
-    );
+    testKeys(BooleanKeypad.new, {
+      '#1 #2': '#12',
+      '#1 #+ #2 #* #3': '#((1 + 2) * 3)',
+      '#1 #. #5': '#1.5',
+      '#5 #+/-': '#(_ - 5)',
+      '#1 > #2': '[#1 > #2] @0',
+      '#1 >= #2': '[#1 >= #2] @0',
+      '#1 < #2 #3': '[#1 < #23] @0',
+      '#1 <= #2 #+ #3': '[#1 <= #(2 + 3)] @0',
+      // Between numbers, == can be changed to any other comparison.
+      '#1 == #2': '[#1 == #2] @0',
+      '#1 != #2': '[#1 != #2] @0',
+      '#1 > < #2': '[#1 < #2] @0',
+      '#1 #C': 'null',
+      '#1 > #2 #C': '[#1 > _] @0',
+      '#1 > #2 #C #3': '[#1 > #3] @0',
+      '#1 > #2 && #3 < #4': '([#1 > #2] && [#3 < #4]) @4',
+      '#1 > #2 == true': '([#1 > #2] == true) @0',
+      'true && #1 == #2 || var:b': '(true && ([#1 == #2] || b)) @2',
+      // Starting with the operator.
+      '> #1': '[#1 > _] @0',
+      '== #1': '(#1 == _) @0',
+      '> #1 #2': '[#12 > _] @0',
+      '== #1 #2': '(#12 == _) @0',
+      '> #1 #+ #2': '[#(1 + 2) > _] @0',
+      'true && false == del == #1 #2': '(true && (false == #12)) @2',
+      // Deselecting or pressing the operator again continues on the right.
+      '> #1 #2 outside #3': '[#12 > #3]',
+      '> #1 #2 > #3 #4': '[#12 > #34] @0',
+      '> var:x #3': '[#x > #3] @0',
+      '> #1 #2 undo #3': '[#13 > _] @0',
+      '#1 #. #0 #0 #5': '#1.005',
+    });
   });
 
   group('texts', () {
@@ -87,19 +91,15 @@ void main() {
       'fn': '#f()',
       'fn >= #2': '[#f() >= #2] @0',
       'true && fn': '(true && #f()) @0',
+      'fn:isReady': 'isReady()',
+      'fn:isReady && var:b': '(isReady() && b) @0',
+      'var:s == fn:greet': '(s == greet()) @0',
     });
 
-    testWidgets('offers functions returning a number', (tester) async {
+    testWidgets('does not offer void functions', (tester) async {
       final keypad = BooleanKeypad(tester);
       await keypad.show();
-      expect(await keypad.offersFunction('f'), isTrue);
-    });
-
-    testWidgets('offers functions returning a boolean', (tester) async {
-      final keypad = BooleanKeypad(tester);
-      await keypad.show();
-      // Known defect: `if (isReady())` can't be entered.
-      expect(await keypad.offersFunction('isReady'), isFalse, reason: _fixed);
+      expect(await keypad.offersFunction('log'), isFalse);
     });
   });
 
@@ -170,22 +170,22 @@ void main() {
   });
 
   group('undo and redo', () {
-    testKeys(
-      BooleanKeypad.new,
-      {
-        'true false undo': 'true',
-        'true && false undo': '(true && _) @0',
-        'true && false undo undo redo redo': '(true && false)',
-        'true && false op:0:|| undo': '(true && false) @0',
-        'true del undo': 'true',
-        'var:b text:a undo': 'b',
-        '#1 #2 undo': '#1',
-        '#1 #2 #3 undo': '#12',
-        '#1 #2 #3 undo #4': '#124',
-        'true undo false undo redo': 'false',
-      },
-      currently: {'#1 #2 #3 undo': '#123', '#1 #2 #3 undo #4': '#1234'},
-    );
+    testKeys(BooleanKeypad.new, {
+      'true false undo': 'true',
+      'true && false undo': '(true && _) @0',
+      'true && false undo undo redo redo': '(true && false)',
+      'true && false op:0:|| undo': '(true && false) @0',
+      'true del undo': 'true',
+      'var:b text:a undo': 'b',
+      '#1 #2 undo': '#1',
+      '#1 #2 #3 undo': '#12',
+      '#1 #2 #3 undo #4': '#124',
+      '#1 #2 #3 undo undo undo': 'null',
+      '#1 #2 #3 undo undo redo redo': '#123',
+      'true && #1 #2 #3 undo': '(true && #12) @0',
+      '#1 > #2 #3 #4 undo #5': '[#1 > #235] @0',
+      'true undo false undo redo': 'false',
+    });
 
     testWidgets('redo is not possible after changing something else', (
       tester,
@@ -193,9 +193,7 @@ void main() {
       final keypad = BooleanKeypad(tester);
       await keypad.show();
       await keypad.press('true undo false');
-      // Known defect: it should be disabled, as it now replaces false by true.
-      expect(keypad.isEnabled('Redo'), isTrue, reason: _fixed);
-      expect(await keypad.press('redo'), 'true', reason: _fixed);
+      expect(keypad.isEnabled('Redo'), isFalse);
     });
   });
 
@@ -229,5 +227,3 @@ void main() {
 
 /// The position of `((false == false) == true)`.
 const _storedBoolean = 3;
-
-const _fixed = 'If this defect is fixed, correct this test.';

@@ -43,6 +43,10 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
   }
 
   String? selectedNodeKey;
+
+  /// The left operand of a comparison whose operator was entered first, while its
+  /// number is being typed: given "_ > _", typing 1 and 2 results in "12 > _".
+  String? _typedLeftOperandKey;
   @override
   Widget build(BuildContext context) {
     final selectedNode = getSelectedNode();
@@ -86,6 +90,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
                           content: 'TappedOutsideValue',
                         ).dispatch(context);
                         setState(() {
+                          _typedLeftOperandKey = null;
                           selectedNodeKey = null;
                         });
                       }
@@ -124,6 +129,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
                                         selectedNodeKey: selectedNodeKey,
                                         onTap: (tappedNode) {
                                           setState(() {
+                                            _typedLeftOperandKey = null;
                                             if (selectedNodeKey ==
                                                 tappedNode.nodeKey) {
                                               DartBlockInteraction.create(
@@ -153,7 +159,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
                                                       DartBlockInteractionType
                                                           .changeBooleanComposerLogicalOperatorThroughNode,
                                                 ).dispatch(context);
-                                                undoHistory.add(value?.copy());
+                                                _rememberForUndo();
                                                 setState(() {
                                                   logicalOperatorNode.operator =
                                                       newOperator;
@@ -174,7 +180,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
                                                       DartBlockInteractionType
                                                           .changeBooleanComposerEqualityOperatorThroughNode,
                                                 ).dispatch(context);
-                                                undoHistory.add(value?.copy());
+                                                _rememberForUndo();
                                                 setState(() {
                                                   equalityOperatorNode
                                                           .operator =
@@ -196,7 +202,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
                                                       DartBlockInteractionType
                                                           .changeBooleanComposerNumberComparisonOperatorThroughNode,
                                                 ).dispatch(context);
-                                                undoHistory.add(value?.copy());
+                                                _rememberForUndo();
                                                 setState(() {
                                                   numberComparisonOperatorNode
                                                           .operator =
@@ -322,10 +328,9 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
     return FunctionComposerButton(
       functionCallValue: currentFunctionCallValue,
       variableDefinitions: widget.variableDefinitions,
-      restrictFunctionCallReturnTypes: const [
-        DartBlockDataType.integerType,
-        DartBlockDataType.doubleType,
-      ],
+
+      /// Texts can be compared using == and !=. Only void functions are excluded.
+      restrictFunctionCallReturnTypes: DartBlockDataType.values,
       onSavedFunctionCallStatement: (customFunction, savedFunctionCall) {
         _onReceiveFunctionCall(
           customFunction,
@@ -385,10 +390,8 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
           ),
           const SizedBox(height: 4),
           NumberValueComposer(
-            key: ValueKey(
-              "NumberValueComposer-${_getCurrentAlgebraicNode().hashCode}",
-            ),
             value: _getCurrentAlgebraicNode(),
+            followValue: true,
             variableDefinitions: widget.variableDefinitions,
             showValue: false,
             showBackspaceButton: false,
@@ -424,7 +427,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
       content: 'Operator-${numberComparisonOperator.name}',
     ).dispatch(context);
     final selectedNode = getSelectedNode();
-    undoHistory.add(value?.copy());
+    _rememberForUndo();
     setState(() {
       final DartBlockValueTreeBooleanNode? resultingNode;
       if (selectedNode != null) {
@@ -452,7 +455,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
 
   void _onReceiveDynamicValue(DartBlockDynamicValue dynamicValue) {
     final selectedNode = getSelectedNode();
-    undoHistory.add(value?.copy());
+    _rememberForUndo();
     setState(() {
       final DartBlockValueTreeBooleanNode? resultingNode;
       if (selectedNode != null) {
@@ -487,7 +490,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
         case DartBlockDataType.integerType:
         case DartBlockDataType.doubleType:
           setState(() {
-            undoHistory.add(value?.copy());
+            _rememberForUndo();
             final selectedNode = getSelectedNode();
             final DartBlockValueTreeBooleanNode? resultingNode;
             final newNumberNode = DartBlockAlgebraicExpression.init(
@@ -540,7 +543,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
       case DartBlockDataType.doubleType:
         setState(() {
           final selectedNode = getSelectedNode();
-          undoHistory.add(value?.copy());
+          _rememberForUndo();
           final DartBlockValueTreeBooleanNode? resultingNode;
           final newNumberNode = DartBlockAlgebraicExpression.init(
             DartBlockValueTreeAlgebraicDynamicNode.init(
@@ -636,7 +639,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
   void _onBackSpace() {
     final selectedNode = getSelectedNode();
     if (selectedNode != null || value != null) {
-      undoHistory.add(value?.copy());
+      _rememberForUndo();
 
       setState(() {
         final DartBlockValueTreeBooleanNode? resultingNode;
@@ -675,7 +678,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
           content: 'Constant-$constant',
         ).dispatch(context);
         HapticFeedback.lightImpact();
-        undoHistory.add(value?.copy());
+        _rememberForUndo();
         setState(() {
           final DartBlockValueTreeBooleanNode? resultingNode;
           if (selectedNode != null) {
@@ -766,7 +769,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
             content: 'Operator-${operator.name}',
           ).dispatch(context);
           HapticFeedback.lightImpact();
-          undoHistory.add(value?.copy());
+          _rememberForUndo();
           setState(() {
             final DartBlockValueTreeBooleanNode? resultingNode;
             if (selectedNode != null) {
@@ -803,7 +806,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
 
   void _onReceiveEqualityOperator(DartBlockEqualityOperator operator) {
     final selectedNode = getSelectedNode();
-    undoHistory.add(value?.copy());
+    _rememberForUndo();
     setState(() {
       final DartBlockValueTreeBooleanNode? resultingNode;
       if (selectedNode != null) {
@@ -824,6 +827,15 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
     });
   }
 
+  /// Call this before changing [value], except if it is changed by undo or redo.
+  void _rememberForUndo() {
+    _typedLeftOperandKey = null;
+    undoHistory.add(value?.copy());
+
+    /// What was undone previously no longer fits the new value.
+    redoHistory.clear();
+  }
+
   void _updateValue(DartBlockValueTreeBooleanNode? newValue) {
     /// Important: if it is the root node that is being changed, update
     /// the pointer to the root in this widget so as to point to the new
@@ -834,7 +846,7 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
 
   void _onReceiveStringValue(DartBlockStringValue? stringValue) {
     final selectedNode = getSelectedNode();
-    undoHistory.add(value?.copy());
+    _rememberForUndo();
     if (stringValue != null) {
       final newValueConcatenation = DartBlockConcatenationValue.fromConstant(
         stringValue.value,
@@ -887,8 +899,8 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
   }
 
   DartBlockValueTreeAlgebraicNode? _getCurrentAlgebraicNode() {
-    final selectedNode = getSelectedNode();
-    final rightLeaf = (selectedNode ?? value)?.getRightLeaf();
+    final rightLeaf =
+        _getTypedLeftOperand() ?? (getSelectedNode() ?? value)?.getRightLeaf();
     DartBlockValueTreeAlgebraicNode? currentNumber;
     if (rightLeaf is DartBlockValueTreeBooleanGenericNumberNode) {
       currentNumber = rightLeaf.value.compositionNode;
@@ -896,13 +908,36 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
     return currentNumber;
   }
 
+  DartBlockValueTreeBooleanNode? _getTypedLeftOperand() {
+    final key = _typedLeftOperandKey;
+    return key != null ? value?.findNodeByKey(key) : null;
+  }
+
+  static DartBlockValueTreeBooleanNode? _getLeftOperand(
+    DartBlockValueTreeBooleanNode comparison,
+  ) => switch (comparison) {
+    DartBlockValueTreeBooleanNumberComparisonOperatorNode(:final leftChild) =>
+      leftChild,
+    DartBlockValueTreeBooleanEqualityOperatorNode(:final leftChild) =>
+      leftChild,
+    _ => null,
+  };
+
+  static bool _isMissingLeftOperand(DartBlockValueTreeBooleanNode? node) =>
+      (node is DartBlockValueTreeBooleanNumberComparisonOperatorNode ||
+          node is DartBlockValueTreeBooleanEqualityOperatorNode) &&
+      _getLeftOperand(node!) == null;
+
   void _onReceiveNeoValueAlgebraicNode(
     DartBlockValueTreeAlgebraicNode? newNumber,
   ) {
-    final selectedNode = getSelectedNode();
+    final typedLeftOperand = _getTypedLeftOperand();
+    final selectedNode = typedLeftOperand ?? getSelectedNode();
+    final missingLeftOperand = _isMissingLeftOperand(
+      (selectedNode ?? value)?.getRightLeaf(),
+    );
 
-    //
-    undoHistory.add(value?.copy());
+    _rememberForUndo();
     if (newNumber != null) {
       final newNumberNode = DartBlockAlgebraicExpression.init(newNumber);
       setState(() {
@@ -918,6 +953,12 @@ class _BooleanValueComposerState extends ConsumerState<BooleanValueComposer> {
             newNumberNode,
             null,
           );
+        }
+        if (typedLeftOperand != null) {
+          _typedLeftOperandKey = typedLeftOperand.nodeKey;
+        } else if (missingLeftOperand) {
+          _typedLeftOperandKey = _getLeftOperand(resultingNode.getRightLeaf())
+              ?.nodeKey;
         }
         _updateValue(resultingNode);
       });

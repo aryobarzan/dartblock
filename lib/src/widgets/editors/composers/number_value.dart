@@ -21,6 +21,10 @@ class NumberValueComposer extends ConsumerStatefulWidget {
   final bool showBackspaceButton;
   final bool showValue;
   final String? valueLabel;
+
+  /// Whether to replace the composed value if [value] changes, e.g., when undo is
+  /// handled by the parent. Otherwise, [value] is only used as the initial value.
+  final bool followValue;
   NumberValueComposer({
     super.key,
     this.value,
@@ -31,6 +35,7 @@ class NumberValueComposer extends ConsumerStatefulWidget {
     this.showBackspaceButton = true,
     this.showValue = true,
     this.valueLabel,
+    this.followValue = false,
   }) : variableDefinitions = variableDefinitions
            .where(
              (element) =>
@@ -52,6 +57,14 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
   void initState() {
     super.initState();
     value = widget.value?.copy();
+  }
+
+  @override
+  void didUpdateWidget(NumberValueComposer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.followValue && !identical(widget.value, oldWidget.value)) {
+      value = widget.value?.copy();
+    }
   }
 
   String? selectedNodeKey;
@@ -153,7 +166,7 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
                                         (arithmeticOperatorNode, newOperator) {
                                           if (arithmeticOperatorNode.operator !=
                                               newOperator) {
-                                            undoHistory.add(value?.copy());
+                                            _rememberForUndo();
                                             setState(() {
                                               DartBlockInteraction.create(
                                                 dartBlockInteractionType:
@@ -262,7 +275,7 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
           DartBlockInteractionType.tapNumberComposerDecimalPoint,
     ).dispatch(context);
     HapticFeedback.mediumImpact();
-    undoHistory.add(value?.copy());
+    _rememberForUndo();
     final selectedNode = getSelectedNode();
     setState(() {
       final DartBlockValueTreeAlgebraicNode? resultingNode;
@@ -367,7 +380,7 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
               DartBlockInteractionType.tapNumberComposerClear,
         ).dispatch(context);
         HapticFeedback.mediumImpact();
-        undoHistory.add(value?.copy());
+        _rememberForUndo();
         setState(() {
           selectedNodeKey = null;
           _updateValue(null);
@@ -399,7 +412,7 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
 
   void _onBackSpace() {
     HapticFeedback.mediumImpact();
-    undoHistory.add(value?.copy());
+    _rememberForUndo();
     final selectedNode = getSelectedNode();
     setState(() {
       final DartBlockValueTreeAlgebraicNode? resultingNode;
@@ -445,7 +458,7 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
                 DartBlockInteractionType.tapNumberComposerNegate,
           ).dispatch(context);
           HapticFeedback.mediumImpact();
-          undoHistory.add(value?.copy());
+          _rememberForUndo();
           setState(() {
             final DartBlockValueTreeAlgebraicNode? resultingNode;
             if (selectedNode != null) {
@@ -459,6 +472,15 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
                 null,
                 null,
               );
+            }
+
+            /// Applied to a finished operation such as "1 + 2", it acts like the
+            /// minus operator: move the selection so the next digit is the
+            /// operand of the minus.
+            if (selectedNodeKey != null &&
+                resultingNode is DartBlockValueTreeAlgebraicOperatorNode &&
+                resultingNode.rightChild == null) {
+              selectedNodeKey = resultingNode.nodeKey;
             }
             _updateValue(resultingNode);
           });
@@ -494,7 +516,7 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
           content: 'Digit-$digit',
         ).dispatch(context);
         HapticFeedback.mediumImpact();
-        undoHistory.add(value?.copy());
+        _rememberForUndo();
         setState(() {
           final DartBlockValueTreeAlgebraicNode? resultingNode;
           if (selectedNode != null) {
@@ -531,7 +553,7 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
     ).dispatch(context);
     final selectedNode = getSelectedNode();
     setState(() {
-      undoHistory.add(value?.copy());
+      _rememberForUndo();
       final DartBlockValueTreeAlgebraicNode? resultingNode;
       if (selectedNode != null) {
         resultingNode = selectedNode.receiveDynamicValue(
@@ -562,7 +584,7 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
     ).dispatch(context);
     final selectedNode = getSelectedNode();
     setState(() {
-      undoHistory.add(value?.copy());
+      _rememberForUndo();
       final DartBlockValueTreeAlgebraicNode? resultingNode;
       if (selectedNode != null) {
         resultingNode = selectedNode.receiveDynamicValue(
@@ -604,7 +626,7 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
             content: 'Operator-${operator.name}',
           ).dispatch(context);
           HapticFeedback.mediumImpact();
-          undoHistory.add(value?.copy());
+          _rememberForUndo();
           setState(() {
             final DartBlockValueTreeAlgebraicNode? resultingNode;
             if (selectedNode != null) {
@@ -631,6 +653,14 @@ class _NumberValueComposerState extends ConsumerState<NumberValueComposer> {
         },
       ),
     );
+  }
+
+  /// Call this before changing [value], except if it is changed by undo or redo.
+  void _rememberForUndo() {
+    undoHistory.add(value?.copy());
+
+    /// What was undone previously no longer fits the new value.
+    redoHistory.clear();
   }
 
   void _updateValue(DartBlockValueTreeAlgebraicNode? newValue) {

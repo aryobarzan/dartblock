@@ -30,6 +30,13 @@
   - Backslashes and line breaks in texts are escaped, empty concatenations are exported as `""`, and for-loops without a pre-step and negative operands are valid Java.
   - The similarity calculated by the Script evaluation schema may differ slightly, as it compares the exported code.
 - Fixed: `DartBlockProgram.shuffle()` also shuffled the original program.
+- Fixed the number and boolean composers:
+  - Decimals with a zero after the decimal point can be entered: `1.005` resulted in `1.05`. Numbers stored with a superfluous dot by older versions, e.g., `1.05.`, are now shown and exported to Java without it.
+  - Undo works while typing a number in the boolean composer.
+  - Typing a number after starting with a comparison operator no longer fills in both operands: `>`, `1`, `2` results in `12 > _`. Tap next to the value or press the operator again to continue with the right operand.
+  - The `+/-` key applied to a finished operation acts like the minus key: `1 + 2`, `+/-`, `3` results in `(1 + 2) - 3` rather than `(1 + 23) -`.
+  - Redo is no longer possible after changing the value, as it replaced the new value by an unrelated one.
+  - The boolean composer also offers functions returning a boolean or a string.
 - `DartBlockExecutor.environment` now contains the variables of the executed program on all platforms, not only on web.
 
 ## 4.1.0

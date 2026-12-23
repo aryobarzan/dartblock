@@ -754,6 +754,27 @@ class DartBlockValueTreeAlgebraicConstantNode
     extends DartBlockValueTreeAlgebraicNode {
   num value;
   bool hasPendingDot;
+
+  /// The digits as typed by the user, if they differ from [value]: a number can't
+  /// represent the trailing zeros of "1.00", which are needed to type "1.005".
+  ///
+  /// This only matters while typing, hence it is not stored.
+  String? _typedDigits;
+
+  String get _digits {
+    final typedDigits = _typedDigits;
+    return typedDigits != null && num.parse(typedDigits) == value
+        ? typedDigits
+        : value.toString();
+  }
+
+  set _digits(String digits) {
+    value = num.parse(digits);
+    _typedDigits = digits.contains(".") && digits != value.toString()
+        ? digits
+        : null;
+  }
+
   DartBlockValueTreeAlgebraicConstantNode.init(
     this.value,
     this.hasPendingDot,
@@ -790,35 +811,22 @@ class DartBlockValueTreeAlgebraicConstantNode
 
   @override
   DartBlockValueTreeAlgebraicNode receiveDigit(num digit) {
-    var valueString = value.toString();
-    if (hasPendingDot && !valueString.contains(".")) {
-      valueString += ".";
-      hasPendingDot = false;
+    var digits = _digits;
+    if (hasPendingDot && !digits.contains(".")) {
+      digits += ".";
     }
-    valueString += digit.toString();
+    digits += digit.toString();
 
-    /// Parse a double
-    if (valueString.contains(".")) {
-      try {
-        final newValue = double.parse(valueString);
-        if (newValue.toString() == valueString) {
-          value = newValue;
-        }
-        /// Overflow
-        else {
-          if (valueString.contains(".")) {
-            hasPendingDot = true;
-          }
-        }
-      } on FormatException catch (_) {
-        ///
+    if (digits.contains(".")) {
+      /// Ignore the digit if a double is not precise enough to include it.
+      final significantDigits = digits.replaceFirst(RegExp(r"\.?0*$"), "");
+      final newValue = double.parse(digits).toString();
+      if (newValue.replaceFirst(RegExp(r"\.0$"), "") == significantDigits) {
+        _digits = digits;
+        hasPendingDot = false;
       }
-    } else {
-      try {
-        value = int.parse(valueString);
-      } on FormatException catch (_) {
-        /// Overflow
-      }
+    } else if (int.tryParse(digits) != null) {
+      _digits = digits;
     }
 
     return this;
@@ -850,7 +858,7 @@ class DartBlockValueTreeAlgebraicConstantNode
 
   @override
   DartBlockValueTreeAlgebraicNode? backspace() {
-    var valueString = value.toString();
+    var valueString = _digits;
     if (hasPendingDot) {
       hasPendingDot = false;
     } else if (valueString.length > 1) {
@@ -870,7 +878,7 @@ class DartBlockValueTreeAlgebraicConstantNode
       valueString = "";
     }
     if (valueString.isNotEmpty) {
-      value = num.parse(valueString);
+      _digits = valueString;
 
       return this;
     } else {
@@ -880,7 +888,7 @@ class DartBlockValueTreeAlgebraicConstantNode
 
   @override
   DartBlockValueTreeAlgebraicNode receiveDot() {
-    if (!hasPendingDot && (value is int || value == value.roundToDouble())) {
+    if (!_digits.contains(".")) {
       hasPendingDot = true;
     }
 
@@ -899,7 +907,7 @@ class DartBlockValueTreeAlgebraicConstantNode
             value,
             hasPendingDot,
             null,
-          ),
+          ).._typedDigits = _typedDigits,
           parent,
           specificNodeKey: nodeKey,
         ),
@@ -914,7 +922,7 @@ class DartBlockValueTreeAlgebraicConstantNode
           value,
           hasPendingDot,
           null,
-        ),
+        ).._typedDigits = _typedDigits,
         null,
         specificNodeKey: nodeKey,
       );
@@ -923,7 +931,7 @@ class DartBlockValueTreeAlgebraicConstantNode
 
   @override
   String toString() {
-    return "${value.toString()}${hasPendingDot ? "." : ""}";
+    return _withPendingDot(_digits);
   }
 
   @override
@@ -938,15 +946,20 @@ class DartBlockValueTreeAlgebraicConstantNode
       hasPendingDot,
       parent,
       specificNodeKey: nodeKey,
-    );
+    ).._typedDigits = _typedDigits;
   }
 
   @override
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {
-    return toString();
+    return _withPendingDot(value.toString());
   }
+
+  /// Programs stored by older versions may have a pending dot even though the
+  /// number already has decimals.
+  String _withPendingDot(String digits) =>
+      hasPendingDot && !digits.contains(".") ? "$digits." : digits;
 }
 
 @JsonSerializable(explicitToJson: true)

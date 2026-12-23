@@ -19,6 +19,7 @@ import 'notation.dart';
 /// Keys are written as words separated by spaces:
 ///
 /// - both keypads: `undo`, `redo`, `del`, `swipe`, `fn` (add a call of `f`),
+///   `fn:log` (add a call of another function),
 ///   `var:x` (pick a variable), `tap:2` (tap the node shown at that position,
 ///   counted from the left with an operation before its operands), `outside`
 ///   (tap next to the value) and `op:0:*` (change the operator of a node)
@@ -68,6 +69,13 @@ abstract class Keypad {
                   [],
                   [],
                 ),
+                DartBlockCustomFunction(
+                  'greet',
+                  DartBlockDataType.stringType,
+                  [],
+                  [],
+                ),
+                DartBlockCustomFunction('log', null, [], []),
               ]),
             ),
           ),
@@ -126,9 +134,10 @@ abstract class Keypad {
         await tester.pumpAndSettle();
         await _tap(find.widgetWithText(InputChip, name));
         await tester.pumpAndSettle();
-      case ['fn']:
+      case ['fn', ...final name]:
         await _tap(find.byTooltip('Function Call'));
         await tester.pumpAndSettle();
+        if (name case [final name]) await _pickFunction(name);
         final save = find.text('Save');
         await _tap(save.evaluate().isEmpty ? find.text('Add') : save);
         await tester.pumpAndSettle();
@@ -163,6 +172,17 @@ abstract class Keypad {
         equals(normalizeNodeKeys(json)),
       );
     }
+  }
+
+  Future<void> _pickFunction(String name) async {
+    await _tap(find.byWidgetPredicate((widget) => widget is DropdownButton));
+    await tester.pumpAndSettle();
+    // The menu is on top of the button, which contains the same names.
+    final item = find.text(name).last;
+    await tester.ensureVisible(item);
+    await tester.pumpAndSettle();
+    await tester.tap(item);
+    await tester.pumpAndSettle();
   }
 
   Finder get _valueArea => find
