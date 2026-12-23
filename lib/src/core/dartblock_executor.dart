@@ -25,7 +25,7 @@ void _isolateEntry(_IsolateArgs args) {
     final programJson = args.payload['program'] as Map<String, dynamic>;
     final program = DartBlockProgram.fromJson(programJson);
 
-    final executor = DartBlockExecutor(program);
+    final executor = _IsolateExecutor(program, resultSendPort);
     try {
       FunctionCallStatement.init('main', []).run(executor);
       // send execution result as a Map (JSON serialization)
@@ -54,6 +54,32 @@ void _isolateEntry(_IsolateArgs args) {
       resultSendPort.send(executionResult.toJson());
     }
   } catch (_) {}
+}
+
+/// The executor used inside the isolate.
+///
+/// It sends each printed line right away, such that the output is not lost if
+/// the isolate is killed due to a timeout.
+class _IsolateExecutor extends DartBlockExecutor {
+  /// Limit the number of lines sent, as a program printing inside an infinite
+  /// loop would otherwise flood the main isolate.
+  ///
+  /// This does not affect programs which end in time: their entire output is
+  /// part of the [DartBlockExecutionResult].
+  static const _maxSentLines = 1000;
+
+  final SendPort _sendPort;
+  _IsolateExecutor(super.program, this._sendPort);
+
+  @override
+  void printToConsole(String message) {
+    super.printToConsole(message);
+    if (consoleOutput.length <= _maxSentLines) {
+      _sendPort.send(message);
+    } else if (consoleOutput.length == _maxSentLines + 1) {
+      _sendPort.send("[Only the first $_maxSentLines lines are shown]");
+    }
+  }
 }
 
 /// The executor for DartBlock programs. Serves for executing and keeping track of the output of a [DartBlockProgram].
@@ -306,6 +332,8 @@ class DartBlockExecutor extends DartBlockArbiter {
   /// If the execution has not terminated after a set [Duration], it is automatically interrupted by killing the [Isolate]
   /// and throwing a [DartBlockException] indicating that the user's program may contain an infinite loop or a faulty recursive function without a proper ending condition.
   ///
+  /// In that case, the console output contains the first lines printed by the program.
+  ///
   /// By default, the [Duration] is 5s, which is also the minimum duration allowed.
   ///
   /// IMPORTANT: as Dart does not support [Isolate]s on web platforms, the execution model is much more rudimentary:
@@ -346,9 +374,12 @@ class DartBlockExecutor extends DartBlockArbiter {
         onExit: exitPort.sendPort,
       );
 
-      // Listen for the worker result
+      // Listen for the worker's printed lines, followed by its result
       resultSub = resultPort.listen((message) {
-        if (!completer.isCompleted) {
+        if (completer.isCompleted) return;
+        if (message is String) {
+          _consoleOutput.add(message);
+        } else {
           completer.complete(message as Map<String, dynamic>?);
         }
       });
@@ -389,6 +420,7 @@ class DartBlockExecutor extends DartBlockArbiter {
       timeoutTimer.cancel();
 
       // Handle the resultMap (null => timeout/killed)
+      // In that case, the console output consists of the lines received so far.
       if (responseMap == null) {
         // treat as timeout
         _thrownException = DartBlockException(

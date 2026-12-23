@@ -151,7 +151,9 @@ class DartBlockEnvironment {
   ) {
     // Evaluate the value only once: it may call a function which prints
     // something or which returns a random number.
-    final concreteValue = value?.getValue(arbiter);
+    final concreteValue = _memoryTypes[variableName]!.convert(
+      value?.getValue(arbiter),
+    );
     if (value != null) {
       _checkTypeMatch(variableName, concreteValue);
     }
@@ -222,14 +224,9 @@ class DartBlockEnvironment {
       child.getAllValues(arbiter).forEach(add);
     }
     for (final MapEntry(key: name, value: dataType) in _memoryTypes.entries) {
-      final value = _memory[name]?.getValue(arbiter);
       add(
         DartBlockVariableDefinition(name, dataType),
-        // A double variable may contain an int: do not tell 5 and 5.0 apart.
-        (dataType == DartBlockDataType.doubleType && value is int
-                ? value.toDouble()
-                : value)
-            ?.toString(),
+        _memory[name]?.getValue(arbiter)?.toString(),
       );
     }
 

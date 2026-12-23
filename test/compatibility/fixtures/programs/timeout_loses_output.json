@@ -51,12 +51,5 @@
       "title": "Infinite Loop",
       "statementId": null
     }
-  },
-  "currently": {
-    "console": [],
-    "exception": {
-      "title": "Infinite Loop",
-      "statementId": null
-    }
   }
 }

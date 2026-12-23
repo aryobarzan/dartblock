@@ -1674,9 +1674,11 @@ class FunctionCallStatement
       if (bodyExecutionResult.returnValue != null) {}
     }
 
+    final returnType = bodyExecutionResult.dartBlockFunction.returnType;
+    final concreteValue = bodyExecutionResult.returnValue?.getValue(arbiter);
     return FunctionCallPostExecutionResult(
       bodyExecutionResult.dartBlockFunction,
-      bodyExecutionResult.returnValue?.getValue(arbiter),
+      returnType != null ? returnType.convert(concreteValue) : concreteValue,
     );
   }
 

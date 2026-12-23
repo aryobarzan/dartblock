@@ -17,6 +17,10 @@
   - A `break` or `continue` inside an if-statement no longer affects which variables are available afterwards, e.g., the same variable name can be used in the next loop. As a consequence, a loop's variables can no longer be accessed after leaving the loop this way.
   - A `break` in the first iteration of a do-while loop ends the loop.
   - A function call assigned to a variable is executed once rather than twice, e.g., it no longer prints its output twice.
+- An int assigned to a `double` variable or parameter, or returned by a function whose return type is `double`, is converted to a double as in Java. **Existing programs may print a different output, which can also affect their evaluation:** given `double d = 5`, `d` is printed as `5.0` rather than `5`, and `d / 2` is `2.5` rather than `2`.
+  - A double without decimals can be assigned to an `int`, e.g., the result `3.0` of a function returning a double is stored as `3`. Any other double still throws an exception.
+  - On web, `5.0` is still printed as `5` and `d / 2` is still `2`, as JavaScript does not tell the two apart.
+- Fixed: the console output of a program which was interrupted due to a timeout (infinite loop) was lost. Its first 1000 lines are now shown.
 - `DartBlockExecutor.environment` now contains the variables of the executed program on all platforms, not only on web.
 
 ## 4.1.0

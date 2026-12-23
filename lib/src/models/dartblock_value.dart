@@ -19,6 +19,27 @@ enum DartBlockDataType {
 
   final String jsonValue;
   const DartBlockDataType(this.jsonValue);
+
+  /// Convert a concrete value to the way it is stored by this type.
+  ///
+  /// - As in Java, an int becomes a double if it is assigned to a double.
+  /// - Differently from Java, a double without decimals becomes an int if it is
+  /// assigned to an int. Programs created before 5.0.0 rely on this, e.g., if
+  /// they assign the result of a function returning a double to an int.
+  ///
+  /// Any other value is returned as is, even if it does not match this type.
+  dynamic convert(dynamic concreteValue) {
+    return switch (this) {
+      doubleType when concreteValue is int => concreteValue.toDouble(),
+      integerType
+          when concreteValue is double &&
+              concreteValue.isFinite &&
+              concreteValue == concreteValue.truncateToDouble() =>
+        concreteValue.toInt(),
+      _ => concreteValue,
+    };
+  }
+
   String toScript({
     DartBlockTypedLanguage language = DartBlockTypedLanguage.java,
   }) {

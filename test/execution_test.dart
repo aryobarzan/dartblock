@@ -296,4 +296,97 @@ void main() {
       );
     },
   );
+
+  test('an int becomes a double when stored in a double', () async {
+    const doubleType = DartBlockDataType.doubleType;
+    DartBlockAlgebraicExpression half(Object value) =>
+        DartBlockAlgebraicExpression.init(
+          DartBlockValueTreeAlgebraicOperatorNode.init(
+            DartBlockAlgebraicOperator.divide,
+            numberNode(value),
+            numberNode(2),
+            null,
+          ),
+        );
+    final five = DartBlockCustomFunction('five', doubleType, [], [
+      ReturnStatement.init(doubleType, number(5)),
+    ]);
+    final halve = DartBlockCustomFunction(
+      'halve',
+      doubleType,
+      [DartBlockVariableDefinition('x', doubleType)],
+      [ReturnStatement.init(doubleType, half('x'))],
+    );
+    expect(
+      await outputOf(
+        [
+          VariableDeclarationStatement.init('d', doubleType, number(5)),
+          print(number('d')),
+          print(half('d')),
+          assign('d', number(7)),
+          print(half('d')),
+          print(number(FunctionCallStatement.init('five', []))),
+          print(half(FunctionCallStatement.init('five', []))),
+          print(number(FunctionCallStatement.init('halve', [number(3)]))),
+          // Unlike in an int variable.
+          declare('i', number(5)),
+          print(half('i')),
+        ],
+        [five, halve],
+      ),
+      ['5.0', '2.5', '3.5', '5.0', '2.5', '1.5', '2'],
+    );
+  });
+
+  test('only a double without decimals can be stored in an int', () async {
+    const doubleType = DartBlockDataType.doubleType;
+    DartBlockCustomFunction function(DartBlockDataType type, num value) =>
+        DartBlockCustomFunction('f', type, [], [
+          VariableDeclarationStatement.init('d', doubleType, number(value)),
+          ReturnStatement.init(type, number('d')),
+        ]);
+    final statements = [
+      declare('i', number(FunctionCallStatement.init('f', []))),
+      print(number('i')),
+    ];
+    for (final type in [integer, doubleType]) {
+      expect(await outputOf(statements, [function(type, 3)]), ['3']);
+      for (final value in [2.5, double.infinity]) {
+        expect(await outputOf(statements, [function(type, value)]), [
+          'Value Type Mismatch',
+        ]);
+      }
+    }
+    // The return type matters as well.
+    expect(
+      await outputOf(
+        [print(number(FunctionCallStatement.init('f', [])))],
+        [function(integer, 3)],
+      ),
+      ['3'],
+    );
+  });
+
+  test('a program which times out shows its first 1000 lines', () async {
+    final output = await outputOf([
+      loop('i', 1005, [print(number('i'))]),
+      WhileLoopStatement.init(
+        false,
+        DartBlockBooleanExpression.fromConstant(true),
+        [],
+      ),
+    ]);
+    expect(output, [
+      for (var i = 0; i < 1000; i++) '$i',
+      '[Only the first 1000 lines are shown]',
+      'Infinite Loop',
+    ]);
+    // A program which ends in time is not limited.
+    expect(
+      await outputOf([
+        loop('i', 1005, [print(number('i'))]),
+      ]),
+      [for (var i = 0; i < 1005; i++) '$i'],
+    );
+  });
 }
