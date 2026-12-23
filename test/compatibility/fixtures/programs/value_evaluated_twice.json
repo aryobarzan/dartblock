@@ -96,13 +96,5 @@
       "1"
     ],
     "exception": null
-  },
-  "currently": {
-    "console": [
-      "called",
-      "called",
-      "1"
-    ],
-    "exception": null
   }
 }

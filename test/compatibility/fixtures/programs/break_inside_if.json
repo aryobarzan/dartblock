@@ -308,12 +308,5 @@
       "1"
     ],
     "exception": null
-  },
-  "currently": {
-    "console": [],
-    "exception": {
-      "title": "Variable Already Declared",
-      "statementId": "1fd4a5a4-e16b-4efd-bc1c-81f85a2b34ae"
-    }
   }
 }

@@ -125,10 +125,8 @@ abstract class DartBlockArbiter {
         : environment.key;
   }
 
-  /// Forget the variables declared in the current scope ([DartBlockEnvironment]).
-  void clearCurrentScope() {
-    _getCurrentEnvironment().clearMemory();
-  }
+  /// The [DartBlockEnvironment] of the current scope.
+  DartBlockEnvironment get currentEnvironment => _getCurrentEnvironment();
 
   /// Retrieve a function based on its unique name.
   ///

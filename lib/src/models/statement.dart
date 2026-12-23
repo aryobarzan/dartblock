@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:dartblock_code/src/core/dartblock_executor.dart';
 import 'package:dartblock_code/src/models/function.dart';
+import 'package:dartblock_code/src/models/environment.dart';
 import 'package:dartblock_code/src/models/exception.dart';
 import 'package:dartblock_code/src/models/dartblock_value.dart';
 import 'package:dartblock_code/src/models/dartblock_validator.dart';
@@ -455,8 +456,14 @@ sealed class StatementContext<T extends StatementContextPostExecutionResult?>
     /// Instead, generate a unique code to identiy each call of the same function.
     _lastExecutionCode = const Uuid().v4().hashCode;
     arbiter.beginScope(_lastExecutionCode, isIsolated: isIsolated);
-    final bodyExecutionResult = bodyExecute(arbiter, preExecutionResult);
-    arbiter.endScope(_lastExecutionCode);
+    final StatementContextBodyExecutionResult? bodyExecutionResult;
+    try {
+      bodyExecutionResult = bodyExecute(arbiter, preExecutionResult);
+    } finally {
+      /// IMPORTANT: Return, break and continue statements leave the body by
+      /// throwing an exception, in which case the scope has to be ended as well.
+      arbiter.endScope(_lastExecutionCode);
+    }
 
     return postExecute(arbiter, bodyExecutionResult);
   }
@@ -472,10 +479,6 @@ sealed class StatementContext<T extends StatementContextPostExecutionResult?>
       neoTechException.statement ??= this;
       rethrow;
     } on ReturnStatementException {
-      /// IMPORTANT: End the block, as the error being thrown causes the endBlock call
-      /// to never be reached inside _execute!!!!
-      arbiter.endScope(_lastExecutionCode);
-
       /// Do not do anything here!! ReturnStatementException is a very special
       /// type used to propagate a return value in a function's body.
       rethrow;
@@ -1142,6 +1145,57 @@ class IfElseStatement extends Statement {
 //     }
 //   }
 // }
+
+/// Repeat the body of a loop in the current scope of the [arbiter], for as long
+/// as the [condition] holds or until a break statement is encountered.
+void _executeLoop(
+  DartBlockArbiter arbiter, {
+  required DartBlockBooleanExpression condition,
+  required List<Statement> bodyStatements,
+  Statement? postStatement,
+  bool isDoWhile = false,
+}) {
+  final environment = arbiter.currentEnvironment;
+  final loopVariables = environment.variableNames;
+
+  /// The variables declared by the body during the last iteration.
+  DartBlockEnvironment? bodyVariables;
+  bool repeatLoop = isDoWhile || condition.getValue(arbiter);
+  while (repeatLoop) {
+    repeatLoop = _executeLoopBody(arbiter, bodyStatements);
+    // As in Java, the variables declared by the body only exist in the body:
+    // neither the post statement, the condition nor the next iteration's body
+    // may access them.
+    bodyVariables = environment.takeVariables(except: loopVariables);
+    if (repeatLoop) {
+      postStatement?.run(arbiter);
+      repeatLoop = condition.getValue(arbiter);
+    }
+  }
+  if (bodyVariables != null) {
+    // The loop's scope ends here. Keep the final values for the
+    // [DartBlockEnvironmentEvaluationSchema].
+    environment.restoreVariables(bodyVariables);
+  }
+}
+
+/// Execute a single iteration of a loop.
+///
+/// Returns false if a break statement was encountered, i.e., the loop has to end.
+bool _executeLoopBody(DartBlockArbiter arbiter, List<Statement> statements) {
+  try {
+    for (final statement in statements) {
+      statement.run(arbiter);
+    }
+  } on BreakStatementException catch (_) {
+    return false;
+  } on ContinueStatementException catch (_) {
+    // Only the current iteration is stopped.
+  }
+
+  return true;
+}
+
 @JsonSerializable(explicitToJson: true)
 class ForLoopStatement extends StatementContext {
   Statement? initStatement;
@@ -1179,25 +1233,12 @@ class ForLoopStatement extends StatementContext {
     covariant StatementContextPreExecutionResult? preExecutionResult,
   ) {
     initStatement?.run(arbiter);
-
-    bool breakExecution = false;
-    while (condition.getValue(arbiter)) {
-      for (var statement in bodyStatements) {
-        try {
-          statement.run(arbiter);
-        } on BreakStatementException catch (_) {
-          breakExecution = true;
-          break;
-        } on ContinueStatementException catch (_) {
-          break;
-        }
-      }
-      if (breakExecution) {
-        break;
-      }
-
-      postStatement?.run(arbiter);
-    }
+    _executeLoop(
+      arbiter,
+      condition: condition,
+      bodyStatements: bodyStatements,
+      postStatement: postStatement,
+    );
 
     return null;
   }
@@ -1216,12 +1257,18 @@ class ForLoopStatement extends StatementContext {
       this,
       programTreeNode,
     );
-    final initNode = initStatement?.buildTree(node);
-    var currentNode = initNode ?? node;
+    final scopeNode = initStatement?.buildTree(node) ?? node;
+    var currentNode = scopeNode;
     for (var statement in bodyStatements) {
       currentNode = statement.buildTree(currentNode);
     }
-    postStatement?.buildTree(currentNode);
+    final postNode = postStatement?.buildTree(scopeNode);
+    if (postNode != null) {
+      // The post statement follows the body, but its parent is not part of the
+      // body as it cannot access the variables declared there.
+      scopeNode.children.remove(postNode);
+      currentNode.children.add(postNode);
+    }
 
     programTreeNode.children.add(node);
 
@@ -1342,36 +1389,14 @@ class WhileLoopStatement extends StatementContext {
     DartBlockArbiter arbiter,
     covariant StatementContextPreExecutionResult? preExecutionResult,
   ) {
-    if (isDoWhile) {
-      _executeBody(arbiter);
-    }
-    while (condition.getValue(arbiter)) {
-      // If _executeBody returns false, it means a break statement was encountered.
-      // In that case, exit the loop.
-      bool repeatLoop = _executeBody(arbiter);
-      if (!repeatLoop) {
-        break;
-      }
-    }
+    _executeLoop(
+      arbiter,
+      condition: condition,
+      bodyStatements: bodyStatements,
+      isDoWhile: isDoWhile,
+    );
 
     return null;
-  }
-
-  bool _executeBody(DartBlockArbiter arbiter) {
-    for (var statement in bodyStatements) {
-      try {
-        statement.run(arbiter);
-      } on BreakStatementException catch (_) {
-        return false;
-      } on ContinueStatementException catch (_) {
-        // Return true, i.e., the loop should still be repeated in case its condition
-        // still holds, but the current iteration should be stopped by simply
-        // returning here.
-        return true;
-      }
-    }
-
-    return true;
   }
 
   @override
@@ -1606,7 +1631,7 @@ class FunctionCallStatement
         .toList();
     if (preExecutionResult.dartBlockFunction is DartBlockNativeFunction) {
       // The parameters of a native function are not variables of the program.
-      arbiter.clearCurrentScope();
+      arbiter.currentEnvironment.clearMemory();
     }
     // Actual execution logic of the function
     returnValue = preExecutionResult.dartBlockFunction.execute(

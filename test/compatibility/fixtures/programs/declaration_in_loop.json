@@ -157,14 +157,5 @@
       "2"
     ],
     "exception": null
-  },
-  "currently": {
-    "console": [
-      "0"
-    ],
-    "exception": {
-      "title": "Variable Already Declared",
-      "statementId": "a96eb5e9-5d46-4967-8c1d-eabee93b9438"
-    }
   }
 }

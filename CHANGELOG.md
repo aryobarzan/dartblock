@@ -11,6 +11,12 @@
   - Print: a blank line was always wrong, and the result could not be stored as JSON.
   - Disabled schemas are no longer evaluated.
 - Fixed: `isSchemaValid` of the Environment and Print schemas did not detect a sample solution which throws an exception.
+- Fixed the execution of loops and variables:
+  - A variable can be declared in the body of a loop. Previously, the second iteration threw a "Variable Already Declared" exception.
+    - As in Java, such a variable only exists in the body and for a single iteration. The post-step of a for-loop and the condition of a do-while loop can no longer access it, and the editor no longer suggests it when editing the post-step.
+  - A `break` or `continue` inside an if-statement no longer affects which variables are available afterwards, e.g., the same variable name can be used in the next loop. As a consequence, a loop's variables can no longer be accessed after leaving the loop this way.
+  - A `break` in the first iteration of a do-while loop ends the loop.
+  - A function call assigned to a variable is executed once rather than twice, e.g., it no longer prints its output twice.
 - `DartBlockExecutor.environment` now contains the variables of the executed program on all platforms, not only on web.
 
 ## 4.1.0

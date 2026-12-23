@@ -149,8 +149,11 @@ class DartBlockEnvironment {
     String variableName,
     DartBlockValue? value,
   ) {
+    // Evaluate the value only once: it may call a function which prints
+    // something or which returns a random number.
+    final concreteValue = value?.getValue(arbiter);
     if (value != null) {
-      _checkTypeMatch(arbiter, environment, variableName, value);
+      _checkTypeMatch(variableName, concreteValue);
     }
 
     /// CRITICAL: Do not assign a Variable as a value for the given variable
@@ -158,65 +161,27 @@ class DartBlockEnvironment {
     /// cause an infinite computation of the value as they have to rely on the
     /// appropriate Environment object to find the stored value.
     /// Solution: Always store the value as a constant in the Map.
-    switch (value) {
-      case DartBlockConcatenationValue():
-        environment._memory[variableName] =
-            DartBlockConcatenationValue.fromConstant(value.getValue(arbiter));
-        break;
-      // case ConstantValue<T>():
-      //   break;
-      // case Variable<T>():
-      //   break;
-      // case VoidValue():
-      //   break;
-      case DartBlockAlgebraicExpression():
-        environment._memory[variableName] =
-            DartBlockAlgebraicExpression.fromConstant(value.getValue(arbiter));
-        break;
-      case DartBlockBooleanExpression():
-        environment._memory[variableName] =
-            DartBlockBooleanExpression.fromConstant(value.getValue(arbiter));
-        break;
-      // environment._memory[name] = ConstantValue<T>(value.getValue(arbiter));
-      default:
-        environment._memory[variableName] = value;
-    }
+    environment._memory[variableName] = switch (concreteValue) {
+      num() => DartBlockAlgebraicExpression.fromConstant(concreteValue),
+      bool() => DartBlockBooleanExpression.fromConstant(concreteValue),
+      String() => DartBlockConcatenationValue.fromConstant(concreteValue),
+      _ => null,
+    };
   }
 
-  void _checkTypeMatch(
-    DartBlockArbiter arbiter,
-    DartBlockEnvironment environment,
-    String variableName,
-    DartBlockValue value,
-  ) {
-    final concreteValue = value.getValue(arbiter);
-    bool isMatching = true;
-    switch (_memoryTypes[variableName]!) {
-      case DartBlockDataType.integerType:
-        if (concreteValue is! int) {
-          isMatching = false;
-        }
-        break;
-      case DartBlockDataType.doubleType:
-        if (concreteValue is! num) {
-          isMatching = false;
-        }
-        break;
-      case DartBlockDataType.booleanType:
-        if (concreteValue is! bool) {
-          isMatching = false;
-        }
-        break;
-      case DartBlockDataType.stringType:
-        if (concreteValue is! String) {
-          isMatching = false;
-        }
-        break;
-    }
+  /// Throw an exception if the variable cannot store [concreteValue].
+  void _checkTypeMatch(String variableName, dynamic concreteValue) {
+    final dataType = _memoryTypes[variableName]!;
+    final isMatching = switch (dataType) {
+      DartBlockDataType.integerType => concreteValue is int,
+      DartBlockDataType.doubleType => concreteValue is num,
+      DartBlockDataType.booleanType => concreteValue is bool,
+      DartBlockDataType.stringType => concreteValue is String,
+    };
     if (!isMatching) {
       throw VariableValueTypeMismatchException(
         variableName,
-        _memoryTypes[variableName]!,
+        dataType,
         concreteValue.runtimeType,
       );
     }
@@ -278,6 +243,37 @@ class DartBlockEnvironment {
   void clearMemory() {
     _memory.clear();
     _memoryTypes.clear();
+  }
+
+  /// The names of the variables declared in this Environment, excluding the ones
+  /// declared in its parent or children.
+  Set<String> get variableNames => _memoryTypes.keys.toSet();
+
+  /// Remove the variables declared in this Environment, except for the ones
+  /// named in [except].
+  ///
+  /// The removed variables are returned in a separate Environment, or null if
+  /// there are none. Use [restoreVariables] to add them again.
+  DartBlockEnvironment? takeVariables({required Set<String> except}) {
+    final names = [
+      for (final name in _memoryTypes.keys)
+        if (!except.contains(name)) name,
+    ];
+    if (names.isEmpty) {
+      return null;
+    }
+    final taken = DartBlockEnvironment(key, children: []);
+    for (final name in names) {
+      taken._memoryTypes[name] = _memoryTypes.remove(name)!;
+      taken._memory[name] = _memory.remove(name);
+    }
+    return taken;
+  }
+
+  /// Add the variables which were removed by [takeVariables].
+  void restoreVariables(DartBlockEnvironment taken) {
+    _memoryTypes.addAll(taken._memoryTypes);
+    _memory.addAll(taken._memory);
   }
 
   void copyFrom(DartBlockEnvironment environment) {
